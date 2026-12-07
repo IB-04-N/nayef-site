@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "title": "Freelance Web, App & Software Designer-Developer",
+    "description": "Custom web, app, and software design & development for businesses across the Gulf, Syria, Jordan, and Lebanon."
+  },
+  "languageSwitcher": {
+    "label": "Switch language to Arabic",
+    "switchTo": "العربية"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "estimator": "Estimator",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "home": {
+    "badge": "Available for new projects",
+    "title": "I design & build fast websites and apps that grow your business",
+    "subtitle": "Custom web, mobile app, and software design & development for founders and businesses in the Gulf, Syria, Jordan, and Lebanon.",
+    "primaryCta": "Estimate Project Duration",
+    "secondaryCta": "View Portfolio",
+    "directionNote": "Current direction: Left to Right (LTR)"
+  }
+}
