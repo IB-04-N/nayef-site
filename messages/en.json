@@ -3,6 +3,14 @@
     "title": "Freelance Web, App & Software Designer-Developer",
     "description": "Custom web, app, and software design & development for businesses across the Gulf, Syria, Jordan, and Lebanon."
   },
+  "accessibility": {
+    "skipToContent": "Skip to main content"
+  },
+  "brand": {
+    "name": "Tariq Digital",
+    "tagline": "Custom web, mobile app, and software design & development crafted for speed and clarity.",
+    "regions": "Serving clients across: Gulf • Syria • Jordan • Lebanon"
+  },
   "languageSwitcher": {
     "label": "Switch language to Arabic",
     "switchTo": "العربية"
@@ -22,6 +30,28 @@
     "contact": "Contact",
     "designSystem": "Design System"
   },
+  "header": {
+    "cta": "Start a Project",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileNavLabel": "Mobile navigation"
+  },
+  "footer": {
+    "navigationTitle": "Quick Links",
+    "contactTitle": "Contact & Social",
+    "emailLabel": "Email",
+    "emailValue": "hello@example.com",
+    "whatsappLabel": "WhatsApp Chat",
+    "socialGithub": "GitHub",
+    "socialLinkedin": "LinkedIn",
+    "socialX": "X",
+    "copyright": "All rights reserved."
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "tooltip": "Quick chat on WhatsApp",
+    "prefill": "Hi, I would like to discuss a web or app project."
+  },
   "home": {
     "badge": "Available for new projects",
     "title": "I design & build fast websites and apps that grow your business",
@@ -33,8 +63,8 @@
   },
   "designSystem": {
     "pageTitle": "Visual Identity & Design System",
-    "pageBadge": "Temporary Preview Page — Stage 2",
-    "pageSubtitle": "Interactive reference for colors, typography scale, buttons, inputs, cards, and badges across both themes and locales.",
+    "pageBadge": "Temporary Preview Page — Stages 2 & 3",
+    "pageSubtitle": "Interactive reference for colors, typography scale, buttons, inputs, cards, badges, and modal across both themes and locales.",
     "backHome": "Back to Home",
     "modeControlsTitle": "Theme & Locale Preview",
     "modeSystem": "System",
@@ -68,6 +98,11 @@
     "btnSecondary": "View Case Studies",
     "btnGhost": "Learn More",
     "btnDisabled": "Unavailable",
+    "modalTrigger": "Open Modal Preview",
+    "modalTitle": "Accessible Modal Example",
+    "modalDescription": "Press Escape, click outside, or use the close button to dismiss.",
+    "modalBody": "Built with focus management, full RTL/LTR support, and prefers-reduced-motion awareness.",
+    "modalClose": "Close",
     "inputsTitle": "Form Inputs & Controls",
     "inputsSubtitle": "12px radius with clear borders and accessible focus ring.",
     "inputNameLabel": "Full Name",
