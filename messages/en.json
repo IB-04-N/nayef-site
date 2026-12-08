@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Freelance Web, App & Software Designer-Developer",
+    "title": "Nayef — Freelance Web, App & Software Designer-Developer",
     "description": "Custom web, app, and software design & development for businesses across the Gulf, Syria, Jordan, and Lebanon."
   },
   "accessibility": {
@@ -53,13 +53,162 @@
     "prefill": "Hi, I would like to discuss a web or app project."
   },
   "home": {
-    "badge": "Available for new projects",
-    "title": "I design & build fast websites and apps that grow your business",
-    "subtitle": "Custom web, mobile app, and software design & development for founders and businesses in the Gulf, Syria, Jordan, and Lebanon.",
-    "primaryCta": "Estimate Project Duration",
-    "secondaryCta": "View Portfolio",
-    "designSystemCta": "Preview Design System",
-    "directionNote": "Current direction: Left to Right (LTR)"
+    "hero": {
+      "badge": "Available for new projects",
+      "title": "I design & build fast websites and apps that turn your idea into a refined digital product",
+      "subtitle": "From UX design to production code, I help founders and businesses in the Gulf, Syria, Jordan, and Lebanon launch bilingual digital products built for speed and growth.",
+      "primaryCta": "Estimate my project",
+      "secondaryCta": "View work",
+      "trustNote": "Clear weekly milestones • Native Arabic RTL & English LTR • Clean scalable code"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "End-to-end digital craftsmanship from design to launch",
+      "subtitle": "Focused services tailored to your business goals without unnecessary agency overhead.",
+      "viewAll": "Explore all services",
+      "items": {
+        "web": {
+          "title": "Company Websites & Landing Pages",
+          "description": "Fast, SEO-ready, responsive websites designed to present your brand clearly and convert visitors.",
+          "tag": "Next.js & SEO"
+        },
+        "saas": {
+          "title": "Web Apps & SaaS Platforms",
+          "description": "Custom dashboards, booking portals, and subscription systems engineered for reliability.",
+          "tag": "Full-Stack"
+        },
+        "mobile": {
+          "title": "Mobile Apps (iOS & Android)",
+          "description": "Practical, smooth mobile experiences with clear bilingual interfaces for your users.",
+          "tag": "Mobile UX"
+        },
+        "ecommerce": {
+          "title": "Custom E-Commerce Stores",
+          "description": "High-speed storefronts supporting regional payment gateways and effortless inventory control.",
+          "tag": "E-Commerce"
+        },
+        "uiux": {
+          "title": "UI/UX & Design Systems",
+          "description": "Interactive prototypes and consistent component libraries that elevate usability and trust.",
+          "tag": "Product Design"
+        },
+        "optimization": {
+          "title": "Speed Optimization & Consulting",
+          "description": "Technical audits for existing products to boost Core Web Vitals, SEO, and conversion.",
+          "tag": "LCP < 2.5s"
+        }
+      }
+    },
+    "projects": {
+      "eyebrow": "Featured Work",
+      "title": "Selected projects with measurable business impact",
+      "subtitle": "A look at recent platforms and applications designed and engineered for regional clients.",
+      "viewAll": "All projects & case studies",
+      "readCase": "Read case study",
+      "items": {
+        "clinic": {
+          "category": "Web App • Healthcare",
+          "title": "Shifa Medical Booking Platform",
+          "summary": "Bilingual patient portal and fast doctor dashboard with automated WhatsApp reminders.",
+          "metric": "64% faster booking flow",
+          "market": "Riyadh, Saudi Arabia"
+        },
+        "logistics": {
+          "category": "Software System • B2B",
+          "title": "Madar Order & Dispatch Suite",
+          "summary": "Custom operations platform for real-time shipment tracking and automated invoicing.",
+          "metric": "12,500+ monthly orders",
+          "market": "Amman, Jordan"
+        },
+        "fintech": {
+          "category": "UI/UX + Build • Fintech",
+          "title": "Bayan SME Finance Dashboard",
+          "summary": "Complete redesign and engineering of an executive reporting hub with seamless RTL/LTR.",
+          "metric": "42% faster monthly reporting",
+          "market": "Dubai, UAE"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "How I Work",
+      "title": "Four transparent steps from idea to launch",
+      "subtitle": "A calm, predictable workflow so you always know what is shipping next.",
+      "steps": {
+        "discovery": {
+          "number": "01",
+          "title": "Discovery & Scope",
+          "description": "We align on your business goals, target users, core features, and realistic timeline."
+        },
+        "design": {
+          "number": "02",
+          "title": "UX Design & Architecture",
+          "description": "I craft interactive flows, visual design tokens, and bilingual RTL/LTR data structures."
+        },
+        "build": {
+          "number": "03",
+          "title": "Engineering & Weekly Demos",
+          "description": "Clean TypeScript implementation with live staging links and thorough QA testing."
+        },
+        "launch": {
+          "number": "04",
+          "title": "Launch & Ongoing Support",
+          "description": "Production deployment, SEO/analytics setup, and dedicated post-launch support."
+        }
+      }
+    },
+    "stats": {
+      "eyebrow": "Track Record",
+      "items": {
+        "projects": {
+          "value": "35+",
+          "label": "Websites & apps shipped"
+        },
+        "experience": {
+          "value": "6+",
+          "label": "Years designing & engineering"
+        },
+        "speed": {
+          "value": "< 1.8s",
+          "label": "Average page LCP load time"
+        },
+        "delivery": {
+          "value": "98%",
+          "label": "On-schedule milestone delivery"
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "Trusted by founders and teams across the region",
+      "subtitle": "Feedback from clients across the Gulf and Levant.",
+      "items": {
+        "t1": {
+          "quote": "Working with Nayef saved us months of trial and error. We launched a fast bilingual platform with clear weekly updates.",
+          "author": "Khalid Al-Subaie",
+          "role": "Co-Founder, Madar Clinics",
+          "location": "Riyadh, Saudi Arabia"
+        },
+        "t2": {
+          "quote": "The attention to native Arabic RTL UX and subtle micro-details made our customers trust the product from day one.",
+          "author": "Layla Haddad",
+          "role": "Operations Lead, Wusul Platform",
+          "location": "Amman, Jordan"
+        },
+        "t3": {
+          "quote": "From initial wireframes to production launch on Vercel, the speed, code quality, and communication were exceptional.",
+          "author": "Karim Khoury",
+          "role": "CEO, Ofoq Studio",
+          "location": "Beirut, Lebanon"
+        }
+      }
+    },
+    "cta": {
+      "badge": "Ready to build something remarkable?",
+      "title": "Let's turn your concept into a fast, reliable digital product",
+      "subtitle": "Use the project duration estimator for an instant timeline preview, or reach out directly and I will reply within 24 hours.",
+      "primaryCta": "Estimate my project",
+      "secondaryCta": "Contact me"
+    }
   },
   "designSystem": {
     "pageTitle": "Visual Identity & Design System",
