@@ -21,12 +21,12 @@ export interface HomeServiceConfig {
 }
 
 export const HOME_SERVICES: HomeServiceConfig[] = [
-  { key: 'web', icon: 'globe', href: '/services#web' },
-  { key: 'saas', icon: 'layers', href: '/services#saas' },
-  { key: 'mobile', icon: 'smartphone', href: '/services#mobile' },
-  { key: 'ecommerce', icon: 'shopping-bag', href: '/services#ecommerce' },
-  { key: 'uiux', icon: 'layout', href: '/services#uiux' },
-  { key: 'optimization', icon: 'gauge', href: '/services#optimization' },
+  { key: 'web', icon: 'globe', href: '/services/web-design' },
+  { key: 'saas', icon: 'layers', href: '/services/software-systems' },
+  { key: 'mobile', icon: 'smartphone', href: '/services/mobile-apps' },
+  { key: 'ecommerce', icon: 'shopping-bag', href: '/services/web-development' },
+  { key: 'uiux', icon: 'layout', href: '/services/ui-ux' },
+  { key: 'optimization', icon: 'gauge', href: '/services/maintenance-support' },
 ];
 
 export type FeaturedProjectKey = 'clinic' | 'logistics' | 'fintech';
@@ -38,9 +38,9 @@ export interface HomeProjectConfig {
 }
 
 export const FEATURED_PROJECTS: HomeProjectConfig[] = [
-  { key: 'clinic', slug: '/portfolio/medical-booking-platform', accentTone: 'accent' },
-  { key: 'logistics', slug: '/portfolio/b2b-order-dispatch', accentTone: 'primary' },
-  { key: 'fintech', slug: '/portfolio/fintech-sme-dashboard', accentTone: 'accent' },
+  { key: 'clinic', slug: '/work/shifa-medical-booking', accentTone: 'accent' },
+  { key: 'logistics', slug: '/work/madar-order-dispatch', accentTone: 'primary' },
+  { key: 'fintech', slug: '/work/bayan-sme-finance', accentTone: 'accent' },
 ];
 
 export type ProcessStepKey = 'discovery' | 'design' | 'build' | 'launch';

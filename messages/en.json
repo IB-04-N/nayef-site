@@ -68,12 +68,12 @@
       "viewAll": "Explore all services",
       "items": {
         "web": {
-          "title": "Company Websites & Landing Pages",
+          "title": "Web Design & Brand Websites",
           "description": "Fast, SEO-ready, responsive websites designed to present your brand clearly and convert visitors.",
           "tag": "Next.js & SEO"
         },
         "saas": {
-          "title": "Web Apps & SaaS Platforms",
+          "title": "Software Systems & SaaS",
           "description": "Custom dashboards, booking portals, and subscription systems engineered for reliability.",
           "tag": "Full-Stack"
         },
@@ -83,9 +83,9 @@
           "tag": "Mobile UX"
         },
         "ecommerce": {
-          "title": "Custom E-Commerce Stores",
+          "title": "Web Development & Storefronts",
           "description": "High-speed storefronts supporting regional payment gateways and effortless inventory control.",
-          "tag": "E-Commerce"
+          "tag": "Next.js"
         },
         "uiux": {
           "title": "UI/UX & Design Systems",
@@ -93,7 +93,7 @@
           "tag": "Product Design"
         },
         "optimization": {
-          "title": "Speed Optimization & Consulting",
+          "title": "Maintenance & Speed Tuning",
           "description": "Technical audits for existing products to boost Core Web Vitals, SEO, and conversion.",
           "tag": "LCP < 2.5s"
         }
@@ -107,10 +107,10 @@
       "readCase": "Read case study",
       "items": {
         "clinic": {
-          "category": "Web App • Healthcare",
-          "title": "Shifa Medical Booking Platform",
+          "category": "App • Healthcare",
+          "title": "Shifa Medical Booking App & Portal",
           "summary": "Bilingual patient portal and fast doctor dashboard with automated WhatsApp reminders.",
-          "metric": "64% faster booking flow",
+          "metric": "+64% faster booking flow",
           "market": "Riyadh, Saudi Arabia"
         },
         "logistics": {
@@ -121,10 +121,10 @@
           "market": "Amman, Jordan"
         },
         "fintech": {
-          "category": "UI/UX + Build • Fintech",
-          "title": "Bayan SME Finance Dashboard",
-          "summary": "Complete redesign and engineering of an executive reporting hub with seamless RTL/LTR.",
-          "metric": "42% faster monthly reporting",
+          "category": "Website • Fintech",
+          "title": "Bayan SME Finance Website",
+          "summary": "Complete redesign and engineering of an executive showcase with seamless RTL/LTR.",
+          "metric": "+42% qualified demo requests",
           "market": "Dubai, UAE"
         }
       }
@@ -209,6 +209,69 @@
       "primaryCta": "Estimate my project",
       "secondaryCta": "Contact me"
     }
+  },
+  "servicesPage": {
+    "eyebrow": "Specialized Services",
+    "title": "Design & engineering services tailored to your stage",
+    "subtitle": "Choose the focused track that fits your product—from UX architecture to full-stack build and ongoing optimization.",
+    "deliveryLabel": "Typical Timeline",
+    "exploreService": "Explore service",
+    "estimatorCta": "Estimate my project",
+    "contactCta": "Request a quote",
+    "backToServices": "All services",
+    "idealForTitle": "Who is this for?",
+    "deliverablesTitle": "What you receive",
+    "processTitle": "How we deliver",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Ready to scope this service?",
+    "ctaSubtitle": "Get an instant timeline estimate with the interactive calculator or send your brief directly."
+  },
+  "portfolioPage": {
+    "eyebrow": "Portfolio",
+    "title": "Selected work & case studies",
+    "subtitle": "Filter by product type or industry sector to explore how design and engineering solve real operational challenges.",
+    "sampleBanner": "Note: The projects below are realistic sample seed entries (to be replaced with your own projects in content/projects.ts).",
+    "sampleBadge": "Sample Seed Project",
+    "filterTypeLabel": "Project Type",
+    "filterSectorLabel": "Sector",
+    "allTypes": "All",
+    "allSectors": "All sectors",
+    "types": {
+      "website": "Website",
+      "app": "App",
+      "system": "Software System"
+    },
+    "sectors": {
+      "healthcare": "Healthcare",
+      "logistics": "Logistics & B2B",
+      "fintech": "Fintech"
+    },
+    "resultsCount": "Showing {count} projects",
+    "emptyTitle": "No projects match the selected filters",
+    "emptyDesc": "Try clearing a filter to browse all available case studies.",
+    "resetFilters": "Reset filters",
+    "readCaseStudy": "View case study"
+  },
+  "workPage": {
+    "backToPortfolio": "Back to portfolio",
+    "sampleNotice": "Note: This is a sample seed case study to demonstrate layout and structure. Replace it in content/projects.ts.",
+    "marketLabel": "Market",
+    "timelineLabel": "Timeline",
+    "roleLabel": "Role",
+    "yearLabel": "Year",
+    "galleryTitle": "Interface Gallery & Previews",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "challengeTitle": "The Challenge",
+    "solutionTitle": "The Solution",
+    "techStackTitle": "Tech Stack",
+    "resultsTitle": "Measurable Results",
+    "quoteTitle": "Client Feedback",
+    "ctaBadge": "Planning a similar build?",
+    "ctaTitle": "Estimate your project timeline in under two minutes",
+    "ctaSubtitle": "Pick your project scope and features in the interactive calculator to see an instant delivery breakdown.",
+    "ctaCalculator": "Open duration calculator",
+    "ctaContact": "Contact me"
   },
   "designSystem": {
     "pageTitle": "Visual Identity & Design System",
