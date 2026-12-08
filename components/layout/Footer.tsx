@@ -1,7 +1,8 @@
-import { Code2, Mail, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import Container from '@/components/ui/Container';
+import BrandLogo from '@/components/layout/BrandLogo';
 
 const FOOTER_LINKS = [
   { href: '/', key: 'home' },
@@ -31,9 +32,7 @@ export default async function Footer() {
               href="/"
               className="inline-flex items-center gap-2.5 rounded-control py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-control bg-primary text-primary-fg shadow-soft">
-                <Code2 className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-              </span>
+              <BrandLogo />
               <span className="font-heading text-base font-bold text-foreground">
                 {tBrand('name')}
               </span>

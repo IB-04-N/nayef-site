@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Code2, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/lib/i18n/navigation';
 import Container from '@/components/ui/Container';
 import { getButtonClasses } from '@/components/ui/Button';
+import BrandLogo from '@/components/layout/BrandLogo';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 
@@ -24,18 +25,15 @@ export default function Header() {
   const tHeader = useTranslations('header');
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const mobileOpen = openPathname === pathname;
 
   useEffect(() => {
     if (!mobileOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setMobileOpen(false);
+        setOpenPathname(null);
       }
     }
 
@@ -57,16 +55,17 @@ export default function Header() {
             href="/"
             className="inline-flex items-center gap-2.5 rounded-control py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-primary text-primary-fg shadow-soft">
-              <Code2 className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-            </span>
+            <BrandLogo />
             <span className="font-heading text-base font-bold text-foreground">
               {tBrand('name')}
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex lg:items-center lg:gap-1">
+          <nav
+            aria-label="Main navigation"
+            className="hidden lg:flex lg:items-center lg:gap-1"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -108,7 +107,9 @@ export default function Header() {
             <ThemeSwitcher />
             <button
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() =>
+                setOpenPathname((prev) => (prev === pathname ? null : pathname))
+              }
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? tHeader('closeMenu') : tHeader('openMenu')}
@@ -152,7 +153,7 @@ export default function Header() {
                       key={item.key}
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setOpenPathname(null)}
                       className={`motion-interactive rounded-control px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         active
                           ? 'bg-primary/10 text-primary'
@@ -169,7 +170,7 @@ export default function Header() {
                 <LanguageSwitcher />
                 <Link
                   href="/contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenPathname(null)}
                   className={getButtonClasses({
                     variant: 'primary',
                     size: 'md',
