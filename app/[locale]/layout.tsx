@@ -1,22 +1,49 @@
 import type { Metadata } from 'next';
-import { Cairo, Inter } from 'next/font/google';
+import {
+  IBM_Plex_Sans_Arabic,
+  Inter,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Readex_Pro,
+} from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/lib/i18n/routing';
 import '../globals.css';
 
-const cairo = Cairo({
+const readexPro = Readex_Pro({
   subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cairo',
+  weight: ['600', '700'],
+  variable: '--font-readex-pro',
+  display: 'swap',
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500'],
+  variable: '--font-ibm-plex-arabic',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-plus-jakarta',
   display: 'swap',
 });
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
@@ -48,6 +75,17 @@ export async function generateMetadata({
   };
 }
 
+const themeInitScript = `
+  (function () {
+    try {
+      var saved = localStorage.getItem('site-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+`;
+
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
 
@@ -58,14 +96,25 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
+  const fontVariables = [
+    readexPro.variable,
+    ibmPlexArabic.variable,
+    plusJakartaSans.variable,
+    inter.variable,
+    jetbrainsMono.variable,
+  ].join(' ');
 
   return (
     <html
       lang={locale}
       dir={dir}
-      className={`${cairo.variable} ${inter.variable}`}
+      suppressHydrationWarning
+      className={fontVariables}
     >
-      <body className="min-h-screen bg-white text-slate-900 antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-background text-foreground antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

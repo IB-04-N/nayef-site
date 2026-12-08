@@ -27,9 +27,13 @@ export default function LanguageSwitcher() {
       onClick={handleSwitch}
       disabled={isPending}
       aria-label={t('label')}
-      className="inline-flex cursor-pointer items-center rounded-lg border border-slate-300 bg-white ps-3 pe-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+      className="motion-interactive inline-flex cursor-pointer items-center rounded-control border border-border bg-surface ps-3 pe-3.5 py-2 text-sm font-medium text-foreground shadow-soft hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
     >
-      <Globe className="me-2 h-4 w-4 shrink-0" aria-hidden="true" />
+      <Globe
+        className="me-2 h-4 w-4 shrink-0 text-muted"
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
       <span>{t('switchTo')}</span>
     </button>
   );
