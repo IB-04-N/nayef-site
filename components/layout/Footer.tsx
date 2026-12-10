@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { href: '/portfolio', key: 'portfolio' },
   { href: '/estimate', key: 'estimator' },
   { href: '/blog', key: 'blog' },
+  { href: '/about', key: 'about' },
   { href: '/contact', key: 'contact' },
 ] as const;
 
@@ -172,17 +173,33 @@ export default async function Footer() {
           </div>
         </div>
 
+        {/* Bottom Bar: Copyright + Privacy + Terms + Design System */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted">
           <p>
             © <span className="font-numeric">{currentYear}</span> {tBrand('name')}.{' '}
             {tFooter('copyright')}
           </p>
-          <Link
-            href="/design-system"
-            className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {tNav('designSystem')}
-          </Link>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/privacy"
+              className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {tNav('privacy')}
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {tNav('terms')}
+            </Link>
+            <Link
+              href="/design-system"
+              className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {tNav('designSystem')}
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>

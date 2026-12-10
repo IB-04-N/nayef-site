@@ -27,7 +27,10 @@
     "portfolio": "Portfolio",
     "estimator": "Estimator",
     "blog": "Blog",
+    "about": "About",
     "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
     "designSystem": "Design System"
   },
   "header": {
@@ -272,74 +275,6 @@
     "ctaSubtitle": "Pick your project scope and features in the interactive calculator to see an instant delivery breakdown.",
     "ctaCalculator": "Open duration calculator",
     "ctaContact": "Contact me"
-  },
-  "designSystem": {
-    "pageTitle": "Visual Identity & Design System",
-    "pageBadge": "Temporary Preview Page — Stages 2 & 3",
-    "pageSubtitle": "Interactive reference for colors, typography scale, buttons, inputs, cards, badges, and modal across both themes and locales.",
-    "backHome": "Back to Home",
-    "modeControlsTitle": "Theme & Locale Preview",
-    "modeSystem": "System",
-    "modeLight": "Light Mode",
-    "modeDark": "Dark Mode",
-    "paletteTitle": "Color Tokens",
-    "paletteSubtitle": "Colors switch automatically via CSS variables using [data-theme] and prefers-color-scheme.",
-    "tokens": {
-      "background": { "name": "Background", "usage": "Main page canvas" },
-      "surface": { "name": "Surface", "usage": "Cards, inputs, elevated panels" },
-      "border": { "name": "Border", "usage": "Subtle dividers and strokes" },
-      "text": { "name": "Text", "usage": "High-contrast headings & copy" },
-      "textMuted": { "name": "Text Muted", "usage": "Secondary labels & captions" },
-      "primary": { "name": "Primary", "usage": "Main CTAs and links" },
-      "accent": { "name": "Accent", "usage": "Success states & small highlights" },
-      "warning": { "name": "Warning", "usage": "Rare cautionary notices" }
-    },
-    "typographyTitle": "Fluid Type Scale & Fonts",
-    "typographySubtitle": "Plus Jakarta Sans for headings, Inter for body copy, and JetBrains Mono for numbers.",
-    "h1Label": "Heading H1 — clamp(2.25rem, 5vw, 4rem)",
-    "h1Sample": "Calm, precision-crafted digital products",
-    "h2Label": "Heading H2 — clamp(1.75rem, 3.5vw, 2.75rem)",
-    "h2Sample": "Generous whitespace, crisp hierarchy, bilingual speed",
-    "bodyLabel": "Body Copy — 1rem to 1.125rem (line-height 1.6 in English)",
-    "bodySample": "Thoughtful contrast and calm surface layering help founders across the Gulf and Levant communicate product value clearly.",
-    "monoLabel": "Numbers & Calculator Output — JetBrains Mono",
-    "monoSample": "4 – 6 weeks | $2,400 – $3,800 | 99.9%",
-    "buttonsTitle": "Buttons & Interactive States",
-    "buttonsSubtitle": "12px radius, 150-220ms ease-out motion, 2px primary focus ring with offset.",
-    "btnPrimary": "Start Your Project",
-    "btnSecondary": "View Case Studies",
-    "btnGhost": "Learn More",
-    "btnDisabled": "Unavailable",
-    "modalTrigger": "Open Modal Preview",
-    "modalTitle": "Accessible Modal Example",
-    "modalDescription": "Press Escape, click outside, or use the close button to dismiss.",
-    "modalBody": "Built with focus management, full RTL/LTR support, and prefers-reduced-motion awareness.",
-    "modalClose": "Close",
-    "inputsTitle": "Form Inputs & Controls",
-    "inputsSubtitle": "12px radius with clear borders and accessible focus ring.",
-    "inputNameLabel": "Full Name",
-    "inputNamePlaceholder": "e.g. Tariq Al-Mansour",
-    "inputBudgetLabel": "Estimated Timeline (JetBrains Mono)",
-    "inputBudgetPlaceholder": "14 business days",
-    "inputSelectLabel": "Project Type",
-    "inputSelectOpt1": "Company Marketing Website",
-    "inputSelectOpt2": "Custom E-Commerce Store",
-    "inputSelectOpt3": "Web App / SaaS Platform",
-    "inputNotesLabel": "Project Brief",
-    "inputNotesPlaceholder": "Share your core goals and timeline...",
-    "inputWarningHint": "Rare notice: please verify your WhatsApp country code.",
-    "cardsTitle": "Cards & Badges",
-    "cardsSubtitle": "20px card radius with soft layered shadows in light mode, borders and subtle glow in dark mode.",
-    "badgeAccent": "Available for Q2",
-    "badgePrimary": "Full-Stack Build",
-    "badgeNeutral": "RTL / LTR",
-    "badgeWarning": "Review Needed",
-    "card1Title": "Medical Booking Platform",
-    "card1Desc": "Bilingual patient portal and fast scheduling dashboard for multi-branch clinics.",
-    "card1Metric": "64% faster page loads",
-    "card2Title": "B2B Order Management System",
-    "card2Desc": "Custom web application with automated invoicing and real-time dispatch metrics.",
-    "card2Metric": "12,500+ monthly orders"
   },
   "estimatorPage": {
     "eyebrow": "Project Duration Calculator",
@@ -604,5 +539,198 @@
       "backHome": "Back to Home",
       "sendAnother": "Submit another inquiry"
     }
+  },
+  "blogPage": {
+    "eyebrow": "Blog & Insights",
+    "title": "Practical guides on building digital products",
+    "subtitle": "Clear, jargon-free articles for founders across the Gulf and Levant covering timelines, apps, e-commerce, and Arabic RTL UX.",
+    "filterTagsLabel": "Filter by tag",
+    "allTags": "All",
+    "readingTime": "{minutes} min read",
+    "readArticle": "Read article",
+    "backToBlog": "Back to blog",
+    "tocTitle": "Table of Contents",
+    "relatedTitle": "Related Posts",
+    "calloutTitle": "Want a timeline estimate for your project?",
+    "calloutDesc": "Select your project type and modules in the interactive calculator to see an instant preliminary delivery range.",
+    "calloutButton": "Try the duration calculator"
+  },
+  "aboutPage": {
+    "eyebrow": "About",
+    "title": "Nayef — Freelance Web, App & Software Designer-Developer",
+    "subtitle": "I combine calm product design with clean full-stack engineering to help founders and teams across the Gulf, Syria, Jordan, and Lebanon launch fast bilingual products.",
+    "storyTitle": "My story & why I work this way",
+    "storyP1": "I started with a dual focus on visual design and software engineering, bridging the gap where handoffs usually slow teams down. Instead of disconnected design files and brittle builds, every product is crafted as one coherent system.",
+    "storyP2": "I specialize in native Arabic RTL and English LTR experiences built for speed, accessibility, and long-term maintainability.",
+    "skillsTitle": "Skills & Core Capabilities",
+    "skillsGroups": {
+      "design": {
+        "title": "Product Design & UX",
+        "items": [
+          "UI/UX & User Flows",
+          "Scalable Design Systems",
+          "Native Arabic RTL / English LTR",
+          "Interactive Prototypes & WCAG AA"
+        ]
+      },
+      "frontend": {
+        "title": "Frontend & Mobile Engineering",
+        "items": [
+          "Next.js (App Router) & React",
+          "TypeScript & Tailwind CSS",
+          "Subtle Framer Motion UX",
+          "Mobile Apps & LCP < 2.5s Performance"
+        ]
+      },
+      "backend": {
+        "title": "Backend & Cloud Delivery",
+        "items": [
+          "PostgreSQL & Supabase (RLS)",
+          "Secure APIs & Zod Validation",
+          "Email & WhatsApp Automation (Resend)",
+          "CI/CD & Production Hosting on Vercel"
+        ]
+      }
+    },
+    "methodologyTitle": "Engineering & Design Methodology",
+    "methodologyItems": {
+      "m1": {
+        "title": "Clarity before code",
+        "desc": "We lock scope, priorities, and milestones early to avoid surprises."
+      },
+      "m2": {
+        "title": "Weekly live demos",
+        "desc": "You test real staging links every week so feedback stays fast."
+      },
+      "m3": {
+        "title": "Calm simplicity",
+        "desc": "Choose clean, proven solutions that stay fast and easy to maintain."
+      },
+      "m4": {
+        "title": "Post-launch care",
+        "desc": "Reliable ongoing support and tuning after your product goes live."
+      }
+    },
+    "toolsTitle": "Daily Tools & Stack",
+    "ctaTitle": "Looking for a design & engineering partner?",
+    "ctaSubtitle": "Try the duration calculator for an instant timeline preview or send your brief and I will reply within 24 hours.",
+    "ctaEstimate": "Estimate my project",
+    "ctaContact": "Contact me"
+  },
+  "privacyPage": {
+    "eyebrow": "Legal Placeholder",
+    "title": "Privacy Policy",
+    "placeholderNotice": "Placeholder Notice: This bilingual template is provided for structure only. Please review and customize it for your jurisdiction before production launch.",
+    "updatedAt": "Last updated: 2026",
+    "sections": {
+      "s1": {
+        "title": "1. Information We Collect",
+        "body": "When you use the contact form or duration estimator, we only collect details you voluntarily submit such as your name, email address, phone/WhatsApp number, country, and project brief."
+      },
+      "s2": {
+        "title": "2. How We Use Your Information",
+        "body": "Your details are used solely to review your inquiry, prepare project timeline guidance, and follow up via your preferred channel. We never sell or share your data with third-party advertisers."
+      },
+      "s3": {
+        "title": "3. Storage, Security & Processors",
+        "body": "Submitted leads are stored securely in Supabase (PostgreSQL with Row Level Security enabled), confirmation emails are delivered via Resend, and forms are protected with Cloudflare Turnstile."
+      },
+      "s4": {
+        "title": "4. Your Rights & Contact",
+        "body": "You may request access, correction, or deletion of your inquiry data at any time by reaching out to the contact email listed in the site footer."
+      }
+    }
+  },
+  "termsPage": {
+    "eyebrow": "Legal Placeholder",
+    "title": "Terms & Conditions",
+    "placeholderNotice": "Placeholder Notice: This bilingual template is provided for structure only. Please review and tailor it to your freelance contract terms before production launch.",
+    "updatedAt": "Last updated: 2026",
+    "sections": {
+      "s1": {
+        "title": "1. Website & Calculator Scope",
+        "body": "Timeline ranges generated by the project duration calculator are preliminary estimates only and do not constitute a binding quote or contract until a written scope agreement is signed."
+      },
+      "s2": {
+        "title": "2. Project Engagement & Milestones",
+        "body": "Final deliverables, schedules, and payment milestones are agreed upon in a written proposal before project kickoff."
+      },
+      "s3": {
+        "title": "3. Intellectual Property",
+        "body": "Full ownership of custom deliverables and source code transfers to the client upon completion of agreed payments, while this website's original brand content remains reserved."
+      },
+      "s4": {
+        "title": "4. Updates & Inquiries",
+        "body": "These terms may be updated periodically. If you have questions regarding project terms, please reach out via the contact page."
+      }
+    }
+  },
+  "designSystem": {
+    "pageTitle": "Visual Identity & Design System",
+    "pageBadge": "Temporary Preview Page — Stages 2 & 3",
+    "pageSubtitle": "Interactive reference for colors, typography scale, buttons, inputs, cards, badges, and modal across both themes and locales.",
+    "backHome": "Back to Home",
+    "modeControlsTitle": "Theme & Locale Preview",
+    "modeSystem": "System",
+    "modeLight": "Light Mode",
+    "modeDark": "Dark Mode",
+    "paletteTitle": "Color Tokens",
+    "paletteSubtitle": "Colors switch automatically via CSS variables using [data-theme] and prefers-color-scheme.",
+    "tokens": {
+      "background": { "name": "Background", "usage": "Main page canvas" },
+      "surface": { "name": "Surface", "usage": "Cards, inputs, elevated panels" },
+      "border": { "name": "Border", "usage": "Subtle dividers and strokes" },
+      "text": { "name": "Text", "usage": "High-contrast headings & copy" },
+      "textMuted": { "name": "Text Muted", "usage": "Secondary labels & captions" },
+      "primary": { "name": "Primary", "usage": "Main CTAs and links" },
+      "accent": { "name": "Accent", "usage": "Success states & small highlights" },
+      "warning": { "name": "Warning", "usage": "Rare cautionary notices" }
+    },
+    "typographyTitle": "Fluid Type Scale & Fonts",
+    "typographySubtitle": "Plus Jakarta Sans for headings, Inter for body copy, and JetBrains Mono for numbers.",
+    "h1Label": "Heading H1 — clamp(2.25rem, 5vw, 4rem)",
+    "h1Sample": "Calm, precision-crafted digital products",
+    "h2Label": "Heading H2 — clamp(1.75rem, 3.5vw, 2.75rem)",
+    "h2Sample": "Generous whitespace, crisp hierarchy, bilingual speed",
+    "bodyLabel": "Body Copy — 1rem to 1.125rem (line-height 1.6 in English)",
+    "bodySample": "Thoughtful contrast and calm surface layering help founders across the Gulf and Levant communicate product value clearly.",
+    "monoLabel": "Numbers & Calculator Output — JetBrains Mono",
+    "monoSample": "4 – 6 weeks | $2,400 – $3,800 | 99.9%",
+    "buttonsTitle": "Buttons & Interactive States",
+    "buttonsSubtitle": "12px radius, 150-220ms ease-out motion, 2px primary focus ring with offset.",
+    "btnPrimary": "Start Your Project",
+    "btnSecondary": "View Case Studies",
+    "btnGhost": "Learn More",
+    "btnDisabled": "Unavailable",
+    "modalTrigger": "Open Modal Preview",
+    "modalTitle": "Accessible Modal Example",
+    "modalDescription": "Press Escape, click outside, or use the close button to dismiss.",
+    "modalBody": "Built with focus management, full RTL/LTR support, and prefers-reduced-motion awareness.",
+    "modalClose": "Close",
+    "inputsTitle": "Form Inputs & Controls",
+    "inputsSubtitle": "12px radius with clear borders and accessible focus ring.",
+    "inputNameLabel": "Full Name",
+    "inputNamePlaceholder": "e.g. Tariq Al-Mansour",
+    "inputBudgetLabel": "Estimated Timeline (JetBrains Mono)",
+    "inputBudgetPlaceholder": "14 business days",
+    "inputSelectLabel": "Project Type",
+    "inputSelectOpt1": "Company Marketing Website",
+    "inputSelectOpt2": "Custom E-Commerce Store",
+    "inputSelectOpt3": "Web App / SaaS Platform",
+    "inputNotesLabel": "Project Brief",
+    "inputNotesPlaceholder": "Share your core goals and timeline...",
+    "inputWarningHint": "Rare notice: please verify your WhatsApp country code.",
+    "cardsTitle": "Cards & Badges",
+    "cardsSubtitle": "20px card radius with soft layered shadows in light mode, borders and subtle glow in dark mode.",
+    "badgeAccent": "Available for Q2",
+    "badgePrimary": "Full-Stack Build",
+    "badgeNeutral": "RTL / LTR",
+    "badgeWarning": "Review Needed",
+    "card1Title": "Medical Booking Platform",
+    "card1Desc": "Bilingual patient portal and fast scheduling dashboard for multi-branch clinics.",
+    "card1Metric": "64% faster page loads",
+    "card2Title": "B2B Order Management System",
+    "card2Desc": "Custom web application with automated invoicing and real-time dispatch metrics.",
+    "card2Metric": "12,500+ monthly orders"
   }
 }

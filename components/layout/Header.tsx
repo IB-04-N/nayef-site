@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: '/portfolio', key: 'portfolio' },
   { href: '/estimate', key: 'estimator' },
   { href: '/blog', key: 'blog' },
+  { href: '/about', key: 'about' },
 ] as const;
 
 export default function Header() {
