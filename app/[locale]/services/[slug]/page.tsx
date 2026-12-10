@@ -10,6 +10,11 @@ import {
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import { routing, type Locale } from '@/lib/i18n/routing';
+import {
+  buildBreadcrumbJsonLd,
+  buildLocalizedMetadata,
+  buildServiceJsonLd,
+} from '@/lib/seo';
 import { SERVICES, getServiceBySlug } from '@/content/services';
 import {
   Badge,
@@ -19,6 +24,7 @@ import {
   getButtonClasses,
 } from '@/components/ui';
 import Reveal from '@/components/motion/Reveal';
+import JsonLd from '@/components/seo/JsonLd';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -40,10 +46,12 @@ export async function generateMetadata({
   const currentLocale = (locale === 'en' ? 'en' : 'ar') as Locale;
   const data = service.content[currentLocale];
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: `/services/${slug}`,
     title: data.title,
     description: data.shortDescription,
-  };
+  });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -58,9 +66,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const currentLocale = (locale === 'en' ? 'en' : 'ar') as Locale;
   const data = service.content[currentLocale];
   const t = await getTranslations('servicesPage');
+  const tNav = await getTranslations('nav');
+
+  const serviceJsonLd = buildServiceJsonLd({
+    locale,
+    slug,
+    title: data.title,
+    description: data.description,
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav('home'), path: '' },
+    { name: tNav('services'), path: '/services' },
+    { name: data.title, path: `/services/${slug}` },
+  ]);
 
   return (
     <>
+      <JsonLd data={[serviceJsonLd, breadcrumbJsonLd]} />
+
       {/* Hero */}
       <Section variant="hero" spacing="md">
         <Container>
@@ -93,7 +117,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/estimator"
+                href="/estimate"
                 className={getButtonClasses({ variant: 'primary', size: 'lg' })}
               >
                 <Calculator
@@ -215,7 +239,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <p className="mt-3 max-w-2xl text-muted">{t('ctaSubtitle')}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/estimator"
+                href="/estimate"
                 className={getButtonClasses({ variant: 'primary', size: 'lg' })}
               >
                 <Calculator

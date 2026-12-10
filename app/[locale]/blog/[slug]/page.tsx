@@ -4,9 +4,15 @@ import { ArrowRight, Calendar, Clock, List } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildLocalizedMetadata,
+} from '@/lib/seo';
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { Badge, Card, Container, Section } from '@/components/ui';
 import MdxRenderer from '@/components/blog/MdxRenderer';
+import JsonLd from '@/components/seo/JsonLd';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -22,14 +28,17 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: `/blog/${slug}`,
     title: post.title,
     description: post.excerpt,
-  };
+    ogType: 'article',
+  });
 }
 
 export default async function BlogArticlePage({ params }: PageProps) {
@@ -42,11 +51,29 @@ export default async function BlogArticlePage({ params }: PageProps) {
   }
 
   const t = await getTranslations('blogPage');
+  const tNav = await getTranslations('nav');
   const relatedPosts = getRelatedPosts(post.slug, post.tags, 2);
   const articleDir = post.locale === 'ar' ? 'rtl' : 'ltr';
 
+  const articleJsonLd = buildArticleJsonLd({
+    locale,
+    slug: post.slug,
+    title: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    tags: post.tags,
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav('home'), path: '' },
+    { name: tNav('blog'), path: '/blog' },
+    { name: post.title, path: `/blog/${post.slug}` },
+  ]);
+
   return (
     <>
+      <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
+
       <Section variant="hero" spacing="md">
         <Container>
           <div className="max-w-3xl text-start">

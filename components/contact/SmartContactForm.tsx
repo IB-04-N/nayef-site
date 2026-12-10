@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
+import { trackEvent } from '@/lib/analytics';
 import {
   BUDGET_RANGES,
   CONTACT_COUNTRIES,
@@ -129,7 +130,6 @@ export default function SmartContactForm() {
   const selectedService = watch('service');
   const selectedChannel = watch('preferredChannel');
 
-  // Pre-fill from /estimate query parameters or sessionStorage
   useEffect(() => {
     setValue('language', locale);
 
@@ -226,7 +226,6 @@ export default function SmartContactForm() {
       return true;
     }
 
-    // Step 3 full validation via Zod
     const parsed = contactFormSchema.safeParse({
       ...values,
       language: locale,
@@ -310,6 +309,12 @@ export default function SmartContactForm() {
         // ignore
       }
 
+      trackEvent('form_submitted', {
+        service: values.service,
+        channel: values.preferredChannel,
+        locale,
+      });
+
       setSubmittedData(values);
       setIsSubmitting(false);
     } catch {
@@ -318,7 +323,6 @@ export default function SmartContactForm() {
     }
   }
 
-  // Thank-You Screen on Success
   if (submittedData) {
     return (
       <Card padding="lg" className="hero-surface mx-auto max-w-2xl text-start">
@@ -390,7 +394,6 @@ export default function SmartContactForm() {
         />
       )}
 
-      {/* Attached Estimate Notice */}
       {attachedRange && (
         <div className="flex items-center gap-2.5 rounded-control border border-accent/35 bg-accent/10 p-3.5 text-start text-sm text-accent">
           <Calculator
@@ -468,7 +471,6 @@ export default function SmartContactForm() {
                     {...register('service')}
                   />
 
-                  {/* Conditional fields per service */}
                   {(selectedService === 'web-design' ||
                     selectedService === 'web-development') && (
                     <div className="space-y-4 rounded-card border border-border bg-background p-4">
@@ -721,7 +723,6 @@ export default function SmartContactForm() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Server Error Banner */}
           {serverError && (
             <div
               role="alert"

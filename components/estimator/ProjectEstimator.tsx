@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/lib/i18n/navigation';
+import { trackEvent } from '@/lib/analytics';
 import {
   DESIGN_STATUS_LIST,
   ESTIMATOR_CONFIG,
@@ -107,7 +108,6 @@ export default function ProjectEstimator() {
   const [showResult, setShowResult] = useState<boolean>(false);
   const [input, setInput] = useState<EstimatorInput>(INITIAL_INPUT);
 
-  // Optional lead capture shown ONLY after result is visible
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [leadError, setLeadError] = useState<string | null>(null);
@@ -136,6 +136,11 @@ export default function ProjectEstimator() {
       setStep((prev) => prev + 1);
     } else {
       setShowResult(true);
+      trackEvent('calculator_used', {
+        projectType: input.projectType,
+        minWeeks: result.minWeeks,
+        maxWeeks: result.maxWeeks,
+      });
     }
   }
 
@@ -263,7 +268,6 @@ export default function ProjectEstimator() {
 
       {/* Main 2-Column Layout: Steps/Result + Live Summary Side Panel */}
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left / Start Column: Active Step or Result */}
         <div className="lg:col-span-8">
           <AnimatePresence mode="wait">
             {!showResult ? (
@@ -776,7 +780,7 @@ export default function ProjectEstimator() {
           </AnimatePresence>
         </div>
 
-        {/* Right / End Column: Live Summary Side Panel */}
+        {/* Live Summary Side Panel */}
         <aside className="lg:sticky lg:top-24 lg:col-span-4">
           <Card padding="lg" className="text-start">
             <div className="flex items-center justify-between gap-2">

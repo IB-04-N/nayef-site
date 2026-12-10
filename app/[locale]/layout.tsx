@@ -10,9 +10,12 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/lib/i18n/routing';
+import { buildLocalizedMetadata, buildOrganizationJsonLd } from '@/lib/seo';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
+import JsonLd from '@/components/seo/JsonLd';
+import AnalyticsScript from '@/components/analytics/AnalyticsScript';
 import '../globals.css';
 
 const readexPro = Readex_Pro({
@@ -72,10 +75,12 @@ export async function generateMetadata({
 
   const t = await getTranslations({ locale, namespace: 'metadata' });
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: '',
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 const themeInitScript = `
@@ -117,6 +122,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={buildOrganizationJsonLd(locale)} />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <NextIntlClientProvider>
@@ -136,6 +142,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           </div>
 
           <WhatsAppFloat />
+          <AnalyticsScript />
         </NextIntlClientProvider>
       </body>
     </html>

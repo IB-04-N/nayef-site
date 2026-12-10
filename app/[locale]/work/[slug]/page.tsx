@@ -10,6 +10,7 @@ import {
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import { routing, type Locale } from '@/lib/i18n/routing';
+import { buildBreadcrumbJsonLd, buildLocalizedMetadata } from '@/lib/seo';
 import { PROJECTS, getProjectBySlug } from '@/content/projects';
 import {
   Badge,
@@ -20,6 +21,7 @@ import {
 } from '@/components/ui';
 import Reveal from '@/components/motion/Reveal';
 import ProjectGallery from '@/components/portfolio/ProjectGallery';
+import JsonLd from '@/components/seo/JsonLd';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -41,10 +43,12 @@ export async function generateMetadata({
   const currentLocale = (locale === 'en' ? 'en' : 'ar') as Locale;
   const data = project.content[currentLocale];
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: `/work/${slug}`,
     title: data.title,
     description: data.summary,
-  };
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -60,9 +64,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const data = project.content[currentLocale];
   const tWork = await getTranslations('workPage');
   const tPort = await getTranslations('portfolioPage');
+  const tNav = await getTranslations('nav');
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav('home'), path: '' },
+    { name: tNav('portfolio'), path: '/portfolio' },
+    { name: data.title, path: `/work/${slug}` },
+  ]);
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
+
       {/* Hero */}
       <Section variant="hero" spacing="md">
         <Container>
@@ -240,7 +253,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p className="mt-3 max-w-2xl text-muted">{tWork('ctaSubtitle')}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/estimator"
+                href="/estimate"
                 className={getButtonClasses({ variant: 'primary', size: 'lg' })}
               >
                 <Calculator

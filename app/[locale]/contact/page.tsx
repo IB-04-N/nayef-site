@@ -1,8 +1,21 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { buildLocalizedMetadata } from '@/lib/seo';
 import { Badge, Container, Section } from '@/components/ui';
-import SmartContactForm from '@/components/contact/SmartContactForm';
+
+const SmartContactForm = dynamic(
+  () => import('@/components/contact/SmartContactForm'),
+  {
+    loading: () => (
+      <div
+        aria-busy="true"
+        className="mx-auto h-96 max-w-3xl animate-pulse rounded-card border border-border bg-surface p-8"
+      />
+    ),
+  }
+);
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -13,10 +26,12 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contactPage' });
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: '/contact',
     title: t('title'),
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function ContactPage({ params }: PageProps) {
