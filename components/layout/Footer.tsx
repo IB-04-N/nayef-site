@@ -8,7 +8,7 @@ const FOOTER_LINKS = [
   { href: '/', key: 'home' },
   { href: '/services', key: 'services' },
   { href: '/portfolio', key: 'portfolio' },
-  { href: '/estimator', key: 'estimator' },
+  { href: '/estimate', key: 'estimator' },
   { href: '/blog', key: 'blog' },
   { href: '/contact', key: 'contact' },
 ] as const;

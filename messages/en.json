@@ -340,5 +340,269 @@
     "card2Title": "B2B Order Management System",
     "card2Desc": "Custom web application with automated invoicing and real-time dispatch metrics.",
     "card2Metric": "12,500+ monthly orders"
+  },
+  "estimatorPage": {
+    "eyebrow": "Project Duration Calculator",
+    "title": "Estimate your project timeline in under two minutes",
+    "subtitle": "Answer 4 quick steps to get a clear preliminary duration range—no sign-up required and no prices shown.",
+    "stepCounter": "Step {current} of {total}",
+    "resultStepLabel": "Preliminary Estimate",
+    "back": "Back",
+    "next": "Next",
+    "calculate": "Calculate duration",
+    "editAnswers": "Adjust inputs",
+    "reset": "Start over",
+    "daysUnit": "work days",
+    "weeksUnit": "weeks",
+    "pagesUnit": "pages / screens",
+    "steps": {
+      "type": {
+        "title": "What type of product are you building?",
+        "desc": "Select the track closest to your scope to set the baseline engineering foundation."
+      },
+      "pages": {
+        "title": "Roughly how many pages or screens?",
+        "desc": "Use the slider or quick presets to estimate the main screens (adjustable later).",
+        "includedHint": "Includes up to {count} baseline screens within the initial setup."
+      },
+      "features": {
+        "title": "Which extra features do you need?",
+        "desc": "Pick all modules that apply (you can leave this empty if you are unsure).",
+        "noneSelected": "No extra modules selected"
+      },
+      "readiness": {
+        "title": "Design readiness & urgency",
+        "desc": "Let me know if designs already exist and how fast you want to move.",
+        "designTitle": "Do you already have a UI/UX design?",
+        "urgencyTitle": "Target schedule & urgency"
+      }
+    },
+    "projectTypes": {
+      "website": {
+        "title": "Company Website",
+        "desc": "Fast bilingual marketing or corporate website built for SEO."
+      },
+      "ecommerce": {
+        "title": "Custom E-Commerce Store",
+        "desc": "Product catalog, smooth checkout, and inventory management."
+      },
+      "web-app": {
+        "title": "Web App / SaaS Platform",
+        "desc": "Interactive platform with user accounts and custom workflows."
+      },
+      "mobile-app": {
+        "title": "Mobile App (iOS & Android)",
+        "desc": "Bilingual cross-platform mobile experience for everyday users."
+      },
+      "software-system": {
+        "title": "Operations Software System",
+        "desc": "Internal or B2B platform with roles, permissions, and reporting."
+      }
+    },
+    "features": {
+      "payments": {
+        "title": "Online Payments",
+        "desc": "Regional & global gateways (Mada, Apple Pay, Stripe, Tap)."
+      },
+      "adminDashboard": {
+        "title": "Admin Dashboard",
+        "desc": "Manage content, users, orders, and roles cleanly."
+      },
+      "multiLanguage": {
+        "title": "Multi-Language (AR / EN)",
+        "desc": "Native Arabic RTL and English LTR experience."
+      },
+      "apiIntegrations": {
+        "title": "External API Integrations",
+        "desc": "Connect CRM, shipping, ERP, or third-party webhooks."
+      },
+      "notifications": {
+        "title": "Automated Notifications",
+        "desc": "Email, WhatsApp, or in-app push alerts."
+      },
+      "reports": {
+        "title": "Reports & Analytics",
+        "desc": "Operational KPIs and exportable summary views."
+      }
+    },
+    "designStatuses": {
+      "ready": {
+        "title": "Yes, design is ready (Figma)",
+        "desc": "Final UI screens are ready for immediate engineering."
+      },
+      "partial": {
+        "title": "Partially (wireframes or references)",
+        "desc": "Some direction exists and needs systemization."
+      },
+      "none": {
+        "title": "No, full UI/UX design needed",
+        "desc": "We will craft user flows, tokens, and screens from scratch."
+      }
+    },
+    "urgencies": {
+      "flexible": {
+        "title": "Flexible pace",
+        "desc": "Relaxed cadence with extra room for iterative reviews."
+      },
+      "standard": {
+        "title": "Standard (Recommended)",
+        "desc": "Balanced pace for clean engineering and thorough QA."
+      },
+      "urgent": {
+        "title": "Urgent priority",
+        "desc": "Focused sprint allocation to compress calendar time."
+      }
+    },
+    "summary": {
+      "title": "Live Summary",
+      "projectType": "Project type",
+      "pages": "Screens",
+      "features": "Extra features",
+      "design": "Design status",
+      "urgency": "Urgency",
+      "liveHint": "Your preliminary duration range will appear on the final step (no pricing shown)."
+    },
+    "result": {
+      "badge": "Preliminary Duration Estimate",
+      "rangeTitle": "Estimated delivery window",
+      "rangeValue": "{min} to {max} weeks",
+      "approxDays": "Approximately {days} working days",
+      "preliminaryNote": "Preliminary estimate notice: This is an indicative timeline range only (no price is shown) to help align expectations before a detailed scope call.",
+      "breakdownTitle": "Effort breakdown",
+      "baseDays": "Core architecture & setup",
+      "pagesDays": "Additional pages / screens",
+      "featuresDays": "Selected extra modules",
+      "designDays": "UI/UX design phase",
+      "factorsNote": "Complexity factor {complexity}x • Urgency factor {urgency}x"
+    },
+    "sendLead": {
+      "title": "Send this estimate to me",
+      "subtitle": "Share your email or phone (WhatsApp) to save this estimate and pre-fill the contact form automatically.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "name@company.com",
+      "phoneLabel": "Phone / WhatsApp",
+      "phonePlaceholder": "+966 5X XXX XXXX",
+      "submit": "Save estimate & continue to contact",
+      "skipToContact": "Go to contact form directly",
+      "validationError": "Please enter a valid email address or phone number.",
+      "serverError": "Something went wrong saving your details. You can still continue to the contact form.",
+      "successTitle": "Estimate saved!",
+      "successRedirect": "Redirecting you to the contact form with your estimate pre-filled..."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Let's scope your next digital product",
+    "subtitle": "Complete 3 quick steps to share your project brief. I will review your goals and reply personally within 24 business hours.",
+    "stepCounter": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Send project brief",
+    "submitting": "Sending your brief...",
+    "prefillBanner": "Your duration estimate from the calculator has been attached automatically ({range} weeks).",
+    "steps": {
+      "step1Title": "1. Service & tailored details",
+      "step1Desc": "Choose the primary service track and answer its tailored question.",
+      "step2Title": "2. Budget, timeline & project brief",
+      "step2Desc": "Share your target timeframe, indicative budget, and core objectives.",
+      "step3Title": "3. Contact details & preferred channel",
+      "step3Desc": "How would you like me to follow up with you?"
+    },
+    "fields": {
+      "serviceLabel": "Primary Service",
+      "services": {
+        "web-design": "Web Design & Brand Website",
+        "web-development": "Fast Web Development (Next.js)",
+        "mobile-apps": "Mobile App (iOS & Android)",
+        "software-systems": "Custom Software System / SaaS",
+        "ui-ux": "UI/UX & Design System",
+        "maintenance-support": "Maintenance & Speed Optimization"
+      },
+      "websiteGoalLabel": "What is the main goal for your website?",
+      "websiteGoalPlaceholder": "e.g. Generate qualified leads, product launch, company credibility...",
+      "mobilePlatformsLabel": "Target mobile platforms",
+      "mobilePlatforms": {
+        "ios-android": "Both iOS & Android",
+        "ios": "iOS (iPhone) only",
+        "android": "Android only"
+      },
+      "systemUsersScaleLabel": "Expected user scale",
+      "systemUsersScale": {
+        "1-10": "Small team (1 – 10 users)",
+        "11-50": "Growing company (11 – 50 users)",
+        "50+": "Large scale (50+ users)"
+      },
+      "uiuxScopeLabel": "UI/UX design scope",
+      "uiuxScope": {
+        "new-product": "New product from scratch",
+        "redesign": "Redesign an existing product",
+        "design-system": "Design System & UI tokens"
+      },
+      "existingUrlLabel": "Current website or product URL (if any)",
+      "existingUrlPlaceholder": "https://example.com",
+      "budgetLabel": "Indicative Budget Range",
+      "budgets": {
+        "under-2k": "Under $2,000",
+        "2k-5k": "$2,000 – $5,000",
+        "5k-10k": "$5,000 – $10,000",
+        "10k-plus": "$10,000+",
+        "not-sure": "Not sure yet — need guidance"
+      },
+      "timelineLabel": "Target Timeline",
+      "timelines": {
+        "urgent-2-4w": "Urgent (2 – 4 weeks)",
+        "standard-1-2m": "Standard (1 – 2 months)",
+        "flexible-2-3m": "Flexible (2 – 3 months)",
+        "from-estimator": "Based on attached duration calculator"
+      },
+      "messageLabel": "Project Brief & Core Goals",
+      "messagePlaceholder": "Describe what you are building, the problem it solves, and key features...",
+      "messageHint": "Minimum 15 characters.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g. Khalid Al-Mansour",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "name@company.com",
+      "phoneLabel": "Phone / WhatsApp (with country code)",
+      "phonePlaceholder": "+966 5X XXX XXXX",
+      "countryLabel": "Country",
+      "countries": {
+        "sa": "Saudi Arabia",
+        "ae": "United Arab Emirates",
+        "kw": "Kuwait",
+        "qa": "Qatar",
+        "bh": "Bahrain",
+        "om": "Oman",
+        "sy": "Syria",
+        "jo": "Jordan",
+        "lb": "Lebanon",
+        "other": "Other"
+      },
+      "preferredChannelLabel": "Preferred Contact Channel",
+      "channels": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "call": "Phone Call"
+      },
+      "turnstileDevNote": "Cloudflare Turnstile spam protection ready — widget activates automatically once NEXT_PUBLIC_TURNSTILE_SITE_KEY is added to .env.local."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "messageMin": "Please write at least 15 characters about your project.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidPhone": "Please enter a valid phone number with country code.",
+      "turnstileRequired": "Please complete the security check before submitting.",
+      "rateLimited": "Too many submissions in a short period. Please wait a few minutes and try again.",
+      "serverError": "Could not send your inquiry right now. Please try again or reach out via WhatsApp."
+    },
+    "thankYou": {
+      "badge": "Inquiry Received",
+      "title": "Thank you, {name}!",
+      "subtitle": "Your project details have been saved and a confirmation email has been sent to your inbox.",
+      "responseTimeLabel": "Expected Response Time",
+      "responseTimeValue": "Within 24 business hours",
+      "channelNote": "I will reach out via your preferred channel: {channel}.",
+      "backHome": "Back to Home",
+      "sendAnother": "Submit another inquiry"
+    }
   }
 }

@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { href: '/', key: 'home' },
   { href: '/services', key: 'services' },
   { href: '/portfolio', key: 'portfolio' },
-  { href: '/estimator', key: 'estimator' },
+  { href: '/estimate', key: 'estimator' },
   { href: '/blog', key: 'blog' },
 ] as const;
 
