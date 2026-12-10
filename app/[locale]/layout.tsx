@@ -73,14 +73,28 @@ export async function generateMetadata({
     return {};
   }
 
-  const t = await getTranslations({ locale, namespace: 'metadata' });
+  const isAr = locale !== 'en';
+  const defaultTitle = isAr
+    ? 'نايف — مصمم ومطور مواقع ويب ومتاجر إلكترونية وتطبيقات وأنظمة برمجية'
+    : 'Nayef — Freelance Web Designer, Developer, E-Commerce, Apps & Software Systems';
+  const defaultDescription = isAr
+    ? 'نايف: برمجة وتطوير ويب، تصميم مواقع ومتاجر إلكترونية سريعة، تطبيقات جوال، وأنظمة برمجية مخصصة لرواد الأعمال والشركات في الخليج والسعودية والإمارات وسوريا والأردن ولبنان.'
+    : 'Nayef: Custom web design, fast Next.js web development, e-commerce stores, mobile apps, and software systems for businesses in the Gulf, Syria, Jordan, and Lebanon.';
 
-  return buildLocalizedMetadata({
+  const baseMeta = buildLocalizedMetadata({
     locale,
     path: '',
-    title: t('title'),
-    description: t('description'),
+    title: defaultTitle,
+    description: defaultDescription,
   });
+
+  return {
+    ...baseMeta,
+    title: {
+      default: defaultTitle,
+      template: isAr ? '%s | نايف — تطوير ويب وتطبيقات' : '%s | Nayef — Web & Software',
+    },
+  };
 }
 
 const themeInitScript = `
