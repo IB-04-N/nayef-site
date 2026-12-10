@@ -94,6 +94,9 @@ export async function generateMetadata({
       default: defaultTitle,
       template: isAr ? '%s | نايف — تطوير ويب وتطبيقات' : '%s | Nayef — Web & Software',
     },
+    verification: {
+      google: 'xLI0P9Eq9qZifuGtT34gx_j9RhE7HOXQj6RuY2oHBnw',
+    },
   };
 }
 
