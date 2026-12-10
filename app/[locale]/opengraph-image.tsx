@@ -15,13 +15,7 @@ export default async function OpenGraphImage({
   const { locale } = await params;
   const isAr = locale !== 'en';
 
-  const brandName = isAr ? 'نايف' : 'Nayef';
-  const headline = isAr
-    ? 'تصميم وتطوير مواقع وتطبيقات وبرمجيات مخصصة'
-    : 'Freelance Web, App & Software Designer-Developer';
-  const subline = isAr
-    ? 'الخليج العربي • سوريا • الأردن • لبنان'
-    : 'Gulf • Syria • Jordan • Lebanon';
+  const badgeText = isAr ? 'AR (RTL) • EN (LTR)' : 'EN (LTR) • AR (RTL)';
 
   return new ImageResponse(
     (
@@ -35,41 +29,63 @@ export default async function OpenGraphImage({
           padding: '72px',
           backgroundColor: '#0B1020',
           color: '#EEF1FA',
-          fontFamily: 'sans-serif',
         }}
       >
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '20px',
+            justifyContent: 'space-between',
+            width: '100%',
           }}
         >
           <div
             style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '16px',
-              backgroundColor: '#121933',
-              border: '2px solid #818CF8',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '34px',
-              fontWeight: 700,
-              color: '#FFFFFF',
+              gap: '20px',
             }}
           >
-            N
+            <div
+              style={{
+                width: '68px',
+                height: '68px',
+                borderRadius: '16px',
+                backgroundColor: '#121933',
+                border: '2px solid #818CF8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '36px',
+                fontWeight: 700,
+                color: '#FFFFFF',
+              }}
+            >
+              N
+            </div>
+            <div
+              style={{
+                fontSize: '38px',
+                fontWeight: 700,
+                color: '#EEF1FA',
+              }}
+            >
+              NAYEF
+            </div>
           </div>
+
           <div
             style={{
-              fontSize: '36px',
-              fontWeight: 700,
-              color: '#EEF1FA',
+              padding: '10px 22px',
+              borderRadius: '9999px',
+              backgroundColor: '#121933',
+              border: '1px solid #222B4D',
+              color: '#2DD4BF',
+              fontSize: '20px',
+              fontWeight: 600,
             }}
           >
-            {brandName}
+            {badgeText}
           </div>
         </div>
 
@@ -77,27 +93,27 @@ export default async function OpenGraphImage({
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '20px',
+            gap: '18px',
           }}
         >
           <div
             style={{
               fontSize: '54px',
               fontWeight: 700,
-              lineHeight: 1.25,
+              lineHeight: 1.2,
               color: '#EEF1FA',
             }}
           >
-            {headline}
+            Web, App & Software Design-Development
           </div>
           <div
             style={{
-              fontSize: '26px',
+              fontSize: '28px',
               color: '#2DD4BF',
               fontWeight: 600,
             }}
           >
-            {subline}
+            Gulf • Syria • Jordan • Lebanon
           </div>
         </div>
 
@@ -108,12 +124,12 @@ export default async function OpenGraphImage({
             justifyContent: 'space-between',
             borderTop: '1px solid #222B4D',
             paddingTop: '24px',
-            fontSize: '20px',
+            fontSize: '22px',
             color: '#9AA4C0',
           }}
         >
-          <span>Next.js • TypeScript • Tailwind CSS • RTL / LTR</span>
-          <span style={{ color: '#818CF8' }}>/ar • /en</span>
+          <span>Next.js • TypeScript • Tailwind CSS • Supabase</span>
+          <span style={{ color: '#818CF8' }}>nayef.dev</span>
         </div>
       </div>
     ),

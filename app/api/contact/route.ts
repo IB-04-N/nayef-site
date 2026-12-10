@@ -18,7 +18,6 @@ async function verifyTurnstileToken(
 ): Promise<boolean> {
   const secretKey = process.env.TURNSTILE_SECRET_KEY;
 
-  // If secret key is not set yet in local development, allow testing gracefully
   if (!secretKey) {
     if (process.env.NODE_ENV === 'production') {
       console.warn('TURNSTILE_SECRET_KEY is not set in production.');
@@ -167,7 +166,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Combine calculator estimate JSON + service conditional answers
     const combinedEstimateJson = {
       ...(data.estimateJson ?? {}),
       serviceConditional: {
