@@ -1,62 +1,64 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, FilterX } from 'lucide-react';
+import { ArrowRight, FilterX } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 import type { Locale } from '@/lib/i18n/routing';
-import {
-  PROJECTS,
-  type ProjectSector,
-  type ProjectType,
-} from '@/content/projects';
+import type { ProjectRecord } from '@/lib/supabase-data';
 import { Badge, Button, Card } from '@/components/ui';
+import OptimizedImage from '@/components/ui/OptimizedImage';
 
-const TYPE_OPTIONS: Array<'all' | ProjectType> = [
+const TYPE_OPTIONS: Array<'all' | 'website' | 'app' | 'system'> = [
   'all',
   'website',
   'app',
   'system',
 ];
 
-const SECTOR_OPTIONS: Array<'all' | ProjectSector> = [
-  'all',
-  'healthcare',
-  'logistics',
-  'fintech',
-];
+export interface PortfolioFilterGridProps {
+  projects: ProjectRecord[];
+}
 
-export default function PortfolioFilterGrid() {
+export default function PortfolioFilterGrid({
+  projects,
+}: PortfolioFilterGridProps) {
   const locale = (useLocale() === 'en' ? 'en' : 'ar') as Locale;
   const t = useTranslations('portfolioPage');
 
-  const [selectedType, setSelectedType] = useState<'all' | ProjectType>('all');
-  const [selectedSector, setSelectedSector] = useState<'all' | ProjectSector>(
-    'all'
-  );
+  const [selectedType, setSelectedType] = useState<
+    'all' | 'website' | 'app' | 'system'
+  >('all');
+  const [selectedSector, setSelectedSector] = useState<string>('all');
+
+  const sectorOptions = useMemo(() => {
+    const unique = Array.from(new Set(projects.map((p) => p.sector)));
+    return ['all', ...unique];
+  }, [projects]);
 
   const filteredProjects = useMemo(() => {
-    return PROJECTS.filter((project) => {
+    return projects.filter((project) => {
       const matchesType =
         selectedType === 'all' || project.type === selectedType;
       const matchesSector =
         selectedSector === 'all' || project.sector === selectedSector;
       return matchesType && matchesSector;
     });
-  }, [selectedType, selectedSector]);
+  }, [projects, selectedType, selectedSector]);
+
+  function formatSectorLabel(sector: string): string {
+    if (
+      sector === 'healthcare' ||
+      sector === 'logistics' ||
+      sector === 'fintech'
+    ) {
+      return t(`sectors.${sector}`);
+    }
+    return sector;
+  }
 
   return (
     <div className="space-y-8">
-      {/* Clear Sample Data Banner */}
-      <div className="flex items-start gap-3 rounded-control border border-warning/35 bg-warning/10 p-4 text-start text-sm text-warning">
-        <AlertTriangle
-          className="mt-0.5 h-4 w-4 shrink-0"
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
-        <p>{t('sampleBanner')}</p>
-      </div>
-
       {/* Filters */}
       <Card padding="md" className="space-y-5 text-start">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -89,7 +91,7 @@ export default function PortfolioFilterGrid() {
               {t('filterSectorLabel')}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              {SECTOR_OPTIONS.map((sectorOpt) => {
+              {sectorOptions.map((sectorOpt) => {
                 const active = selectedSector === sectorOpt;
                 return (
                   <Button
@@ -101,7 +103,7 @@ export default function PortfolioFilterGrid() {
                   >
                     {sectorOpt === 'all'
                       ? t('allSectors')
-                      : t(`sectors.${sectorOpt}`)}
+                      : formatSectorLabel(sectorOpt)}
                   </Button>
                 );
               })}
@@ -150,36 +152,47 @@ export default function PortfolioFilterGrid() {
         </Card>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => {
-            const data = project.content[locale];
-            const leadMetric = data.results[0];
+          {filteredProjects.map((project, index) => {
+            const title =
+              locale === 'en' ? project.title_en : project.title_ar;
+            const summary =
+              locale === 'en' ? project.summary_en : project.summary_ar;
+            const results =
+              locale === 'en' ? project.results_en : project.results_ar;
+            const leadMetric = results?.[0];
 
             return (
               <Card
-                key={project.slug}
+                key={project.id}
                 interactive
                 padding="lg"
                 className="flex h-full flex-col text-start"
               >
+                {project.cover_url && (
+                  <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-control border border-border bg-background">
+                    <OptimizedImage
+                      src={project.cover_url}
+                      alt={title}
+                      fill
+                      roundedClassName="rounded-none"
+                    />
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant={project.accentTone}>
-                    {t(`types.${project.type}`)} • {t(`sectors.${project.sector}`)}
+                  <Badge variant={index % 2 === 0 ? 'accent' : 'primary'}>
+                    {t(`types.${project.type}`)} • {formatSectorLabel(project.sector)}
                   </Badge>
-                  {project.isSample && (
-                    <Badge variant="warning">{t('sampleBadge')}</Badge>
-                  )}
                 </div>
 
-                <h2 className="font-heading mt-5 text-xl font-semibold text-foreground">
-                  {data.title}
+                <h2 className="font-heading mt-4 text-xl font-semibold text-foreground">
+                  {title}
                 </h2>
 
-                <p className="mt-2.5 flex-1 text-sm text-muted">
-                  {data.summary}
-                </p>
+                <p className="mt-2.5 flex-1 text-sm text-muted">{summary}</p>
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {project.techStack.slice(0, 3).map((tech) => (
+                  {project.tech.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
                       className="font-numeric rounded-control border border-border bg-background px-2.5 py-1 text-xs text-muted"

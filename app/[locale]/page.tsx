@@ -14,6 +14,12 @@ import {
 } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
+import type { Locale } from '@/lib/i18n/routing';
+import {
+  getApprovedTestimonials,
+  getPublishedProjects,
+  getSiteSettings,
+} from '@/lib/supabase-data';
 import {
   Badge,
   Card,
@@ -23,10 +29,8 @@ import {
 } from '@/components/ui';
 import Reveal from '@/components/motion/Reveal';
 import {
-  FEATURED_PROJECTS,
   HOME_SERVICES,
   HOME_STATS,
-  HOME_TESTIMONIALS,
   PROCESS_STEPS,
   type ServiceIconName,
 } from '@/content/home';
@@ -61,8 +65,30 @@ function ServiceIcon({ name }: { name: ServiceIconName }) {
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const currentLocale: Locale = locale === 'en' ? 'en' : 'ar';
 
-  const t = await getTranslations('home');
+  const [t, tPort, settings, dbProjects, dbTestimonials] = await Promise.all([
+    getTranslations('home'),
+    getTranslations('portfolioPage'),
+    getSiteSettings(),
+    getPublishedProjects(),
+    getApprovedTestimonials(currentLocale),
+  ]);
+
+  const heroBadge =
+    (currentLocale === 'en'
+      ? settings.hero_badge_en
+      : settings.hero_badge_ar) || t('hero.badge');
+  const heroTitle =
+    (currentLocale === 'en'
+      ? settings.hero_title_en
+      : settings.hero_title_ar) || t('hero.title');
+  const heroSubtitle =
+    (currentLocale === 'en'
+      ? settings.hero_subtitle_en
+      : settings.hero_subtitle_ar) || t('hero.subtitle');
+
+  const featuredProjects = dbProjects.slice(0, 3);
 
   return (
     <>
@@ -75,20 +101,16 @@ export default async function HomePage({ params }: PageProps) {
                 className="h-2 w-2 rounded-full bg-accent"
                 aria-hidden="true"
               />
-              <span>{t('hero.badge')}</span>
+              <span>{heroBadge}</span>
             </Badge>
 
-            <h1 className="type-h1 mt-6 text-foreground">
-              {t('hero.title')}
-            </h1>
+            <h1 className="type-h1 mt-6 text-foreground">{heroTitle}</h1>
 
-            <p className="mt-5 max-w-2xl text-muted">
-              {t('hero.subtitle')}
-            </p>
+            <p className="mt-5 max-w-2xl text-muted">{heroSubtitle}</p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/estimator"
+                href="/estimate"
                 className={getButtonClasses({ variant: 'primary', size: 'lg' })}
               >
                 <Calculator
@@ -192,7 +214,7 @@ export default async function HomePage({ params }: PageProps) {
         </Container>
       </Section>
 
-      {/* 3. Featured Projects (3 Cards) */}
+      {/* 3. Featured Projects (from Supabase) */}
       <Section variant="surface" spacing="md" aria-labelledby="projects-heading">
         <Container>
           <Reveal>
@@ -220,52 +242,64 @@ export default async function HomePage({ params }: PageProps) {
           </Reveal>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {FEATURED_PROJECTS.map((project, index) => (
-              <Reveal key={project.key} delay={index * 0.05}>
-                <Card interactive padding="lg" className="flex h-full flex-col text-start">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge variant={project.accentTone}>
-                      {t(`projects.items.${project.key}.category`)}
-                    </Badge>
-                    <span className="text-xs text-muted">
-                      {t(`projects.items.${project.key}.market`)}
-                    </span>
-                  </div>
+            {featuredProjects.map((project, index) => {
+              const title =
+                currentLocale === 'en' ? project.title_en : project.title_ar;
+              const summary =
+                currentLocale === 'en' ? project.summary_en : project.summary_ar;
+              const market =
+                currentLocale === 'en' ? project.market_en : project.market_ar;
+              const results =
+                currentLocale === 'en' ? project.results_en : project.results_ar;
+              const leadMetric = results?.[0];
 
-                  <h3 className="font-heading mt-5 text-xl font-semibold text-foreground">
-                    {t(`projects.items.${project.key}.title`)}
-                  </h3>
+              return (
+                <Reveal key={project.id} delay={index * 0.05}>
+                  <Card interactive padding="lg" className="flex h-full flex-col text-start">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant={index % 2 === 0 ? 'accent' : 'primary'}>
+                        {tPort(`types.${project.type}`)} • {project.sector}
+                      </Badge>
+                      {market && (
+                        <span className="text-xs text-muted">{market}</span>
+                      )}
+                    </div>
 
-                  <p className="mt-2.5 flex-1 text-sm text-muted">
-                    {t(`projects.items.${project.key}.summary`)}
-                  </p>
+                    <h3 className="font-heading mt-5 text-xl font-semibold text-foreground">
+                      {title}
+                    </h3>
 
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
-                    <span
-                      className={`font-numeric text-xs font-semibold ${
-                        project.accentTone === 'accent'
-                          ? 'text-accent'
-                          : 'text-primary'
-                      }`}
-                    >
-                      {t(`projects.items.${project.key}.metric`)}
-                    </span>
+                    <p className="mt-2.5 flex-1 text-sm text-muted">
+                      {summary}
+                    </p>
 
-                    <Link
-                      href={project.slug}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      <span>{t('projects.readCase')}</span>
-                      <ArrowRight
-                        className="h-4 w-4 rtl:rotate-180"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </Card>
-              </Reveal>
-            ))}
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+                      <span
+                        className={`font-numeric text-xs font-semibold ${
+                          index % 2 === 0 ? 'text-accent' : 'text-primary'
+                        }`}
+                      >
+                        {leadMetric
+                          ? `${leadMetric.value} ${leadMetric.label}`
+                          : project.year}
+                      </span>
+
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <span>{t('projects.readCase')}</span>
+                        <ArrowRight
+                          className="h-4 w-4 rtl:rotate-180"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
+                  </Card>
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </Section>
@@ -328,68 +362,67 @@ export default async function HomePage({ params }: PageProps) {
         </Container>
       </Section>
 
-      {/* 6. Testimonials (Data-Driven) */}
-      <Section spacing="md" aria-labelledby="testimonials-heading">
-        <Container>
-          <Reveal>
-            <div className="max-w-2xl text-start">
-              <Badge variant="primary">{t('testimonials.eyebrow')}</Badge>
-              <h2
-                id="testimonials-heading"
-                className="type-h2 mt-4 text-foreground"
-              >
-                {t('testimonials.title')}
-              </h2>
-              <p className="mt-3 text-muted">{t('testimonials.subtitle')}</p>
-            </div>
-          </Reveal>
+      {/* 6. Testimonials (Approved rows from Supabase) */}
+      {dbTestimonials.length > 0 && (
+        <Section spacing="md" aria-labelledby="testimonials-heading">
+          <Container>
+            <Reveal>
+              <div className="max-w-2xl text-start">
+                <Badge variant="primary">{t('testimonials.eyebrow')}</Badge>
+                <h2
+                  id="testimonials-heading"
+                  className="type-h2 mt-4 text-foreground"
+                >
+                  {t('testimonials.title')}
+                </h2>
+                <p className="mt-3 text-muted">{t('testimonials.subtitle')}</p>
+              </div>
+            </Reveal>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {HOME_TESTIMONIALS.map((item, index) => (
-              <Reveal key={item.key} delay={index * 0.05}>
-                <Card padding="lg" className="flex h-full flex-col text-start">
-                  <div className="flex items-center justify-between gap-3">
-                    <Quote
-                      className="h-5 w-5 text-primary/70"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <div
-                      className="flex items-center gap-0.5 text-warning"
-                      aria-label={`${item.rating} / 5`}
-                    >
-                      {Array.from({ length: item.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-4 w-4 fill-current"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      ))}
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {dbTestimonials.map((item, index) => (
+                <Reveal key={item.id} delay={index * 0.05}>
+                  <Card padding="lg" className="flex h-full flex-col text-start">
+                    <div className="flex items-center justify-between gap-3">
+                      <Quote
+                        className="h-5 w-5 text-primary/70"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="flex items-center gap-0.5 text-warning"
+                        aria-label={`${item.rating} / 5`}
+                      >
+                        {Array.from({ length: item.rating }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className="h-4 w-4 fill-current"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <blockquote className="mt-4 flex-1 text-sm text-foreground">
-                    “{t(`testimonials.items.${item.key}.quote`)}”
-                  </blockquote>
+                    <blockquote className="mt-4 flex-1 text-sm text-foreground">
+                      “{item.content}”
+                    </blockquote>
 
-                  <div className="mt-6 border-t border-border pt-4">
-                    <p className="font-heading text-sm font-semibold text-foreground">
-                      {t(`testimonials.items.${item.key}.author`)}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">
-                      {t(`testimonials.items.${item.key}.role`)}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-accent">
-                      {t(`testimonials.items.${item.key}.location`)}
-                    </p>
-                  </div>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
+                    <div className="mt-6 border-t border-border pt-4">
+                      <p className="font-heading text-sm font-semibold text-foreground">
+                        {item.author_name}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {item.author_role}
+                      </p>
+                    </div>
+                  </Card>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* 7. Final CTA */}
       <Section spacing="md">
@@ -414,7 +447,7 @@ export default async function HomePage({ params }: PageProps) {
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
-                    href="/estimator"
+                    href="/estimate"
                     className={getButtonClasses({ variant: 'primary', size: 'lg' })}
                   >
                     <Calculator

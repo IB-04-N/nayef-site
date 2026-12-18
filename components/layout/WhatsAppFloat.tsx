@@ -4,10 +4,15 @@ import { MessageCircle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { trackEvent } from '@/lib/analytics';
 
-export default function WhatsAppFloat() {
+export interface WhatsAppFloatProps {
+  whatsappNumber?: string | null;
+}
+
+export default function WhatsAppFloat({ whatsappNumber }: WhatsAppFloatProps) {
   const locale = useLocale();
   const t = useTranslations('whatsapp');
-  const rawNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '';
+  const rawNumber =
+    whatsappNumber || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
   const cleanNumber = rawNumber.replace(/\D/g, '');
 
   if (!cleanNumber) {

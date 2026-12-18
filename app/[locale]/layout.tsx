@@ -11,6 +11,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/lib/i18n/routing';
 import { buildLocalizedMetadata, buildOrganizationJsonLd } from '@/lib/seo';
+import { getSiteSettings } from '@/lib/supabase-data';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
@@ -119,9 +120,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   }
 
   setRequestLocale(locale);
-  const tAccess = await getTranslations('accessibility');
+  const [tAccess, settings] = await Promise.all([
+    getTranslations('accessibility'),
+    getSiteSettings(),
+  ]);
 
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
+  const brandName = locale === 'en' ? settings.name_en : settings.name_ar;
   const fontVariables = [
     readexPro.variable,
     ibmPlexArabic.variable,
@@ -151,14 +156,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           </a>
 
           <div className="flex min-h-screen flex-col">
-            <Header />
+            <Header brandName={brandName} />
             <main id="main-content" className="flex-1">
               {children}
             </main>
             <Footer />
           </div>
 
-          <WhatsAppFloat />
+          <WhatsAppFloat whatsappNumber={settings.whatsapp} />
           <AnalyticsScript />
         </NextIntlClientProvider>
       </body>

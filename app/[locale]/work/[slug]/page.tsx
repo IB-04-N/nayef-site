@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  AlertTriangle,
   ArrowRight,
   Calculator,
-  Quote,
+  ExternalLink,
   Sparkles,
 } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
-import { routing, type Locale } from '@/lib/i18n/routing';
+import type { Locale } from '@/lib/i18n/routing';
 import { buildBreadcrumbJsonLd, buildLocalizedMetadata } from '@/lib/seo';
-import { PROJECTS, getProjectBySlug } from '@/content/projects';
+import { getProjectBySlugFromDb } from '@/lib/supabase-data';
 import {
   Badge,
   Card,
@@ -20,34 +19,35 @@ import {
   getButtonClasses,
 } from '@/components/ui';
 import Reveal from '@/components/motion/Reveal';
-import ProjectGallery from '@/components/portfolio/ProjectGallery';
+import ProjectGallery, {
+  type GalleryImageSlide,
+} from '@/components/portfolio/ProjectGallery';
 import JsonLd from '@/components/seo/JsonLd';
+
+export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    PROJECTS.map((project) => ({ locale, slug: project.slug }))
-  );
-}
-
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlugFromDb(slug);
   if (!project) return {};
 
-  const currentLocale = (locale === 'en' ? 'en' : 'ar') as Locale;
-  const data = project.content[currentLocale];
+  const currentLocale: Locale = locale === 'en' ? 'en' : 'ar';
+  const title =
+    currentLocale === 'en' ? project.title_en : project.title_ar;
+  const summary =
+    currentLocale === 'en' ? project.summary_en : project.summary_ar;
 
   return buildLocalizedMetadata({
     locale,
     path: `/work/${slug}`,
-    title: data.title,
-    description: data.summary,
+    title,
+    description: summary,
   });
 }
 
@@ -55,21 +55,69 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlugFromDb(slug);
   if (!project) {
     notFound();
   }
 
-  const currentLocale = (locale === 'en' ? 'en' : 'ar') as Locale;
-  const data = project.content[currentLocale];
-  const tWork = await getTranslations('workPage');
-  const tPort = await getTranslations('portfolioPage');
-  const tNav = await getTranslations('nav');
+  const currentLocale: Locale = locale === 'en' ? 'en' : 'ar';
+  const title =
+    currentLocale === 'en' ? project.title_en : project.title_ar;
+  const summary =
+    currentLocale === 'en' ? project.summary_en : project.summary_ar;
+  const challenge =
+    currentLocale === 'en' ? project.challenge_en : project.challenge_ar;
+  const solution =
+    currentLocale === 'en' ? project.solution_en : project.solution_ar;
+  const results =
+    currentLocale === 'en' ? project.results_en : project.results_ar;
+  const market =
+    currentLocale === 'en' ? project.market_en : project.market_ar;
+  const timeline =
+    currentLocale === 'en' ? project.timeline_en : project.timeline_ar;
+  const role = currentLocale === 'en' ? project.role_en : project.role_ar;
+
+  const [tWork, tPort, tNav] = await Promise.all([
+    getTranslations('workPage'),
+    getTranslations('portfolioPage'),
+    getTranslations('nav'),
+  ]);
+
+  const imageUrls = [
+    ...(project.cover_url ? [project.cover_url] : []),
+    ...(project.gallery ?? []),
+  ];
+
+  const slides: GalleryImageSlide[] =
+    imageUrls.length > 0
+      ? imageUrls.map((url, idx) => ({
+          id: `img-${idx}`,
+          imageUrl: url,
+          title: `${title} — ${idx + 1}`,
+        }))
+      : [
+          {
+            id: 'preview-1',
+            layout: 'dashboard',
+            title: title,
+            caption: summary,
+          },
+          {
+            id: 'preview-2',
+            layout: 'analytics',
+            title: tWork('resultsTitle'),
+          },
+          {
+            id: 'preview-3',
+            layout: 'mobile',
+            title: tWork('galleryTitle'),
+          },
+        ];
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
     { name: tNav('home'), path: '' },
     { name: tNav('portfolio'), path: '/portfolio' },
-    { name: data.title, path: `/work/${slug}` },
+    { name: title, path: `/work/${slug}` },
   ]);
 
   return (
@@ -92,58 +140,61 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <span>{tWork('backToPortfolio')}</span>
             </Link>
 
-            {project.isSample && (
-              <div className="mt-5 flex items-start gap-2.5 rounded-control border border-warning/35 bg-warning/10 p-3.5 text-xs text-warning">
-                <AlertTriangle
-                  className="mt-0.5 h-4 w-4 shrink-0"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <span>{tWork('sampleNotice')}</span>
-              </div>
-            )}
-
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <Badge variant={project.accentTone}>
-                {tPort(`types.${project.type}`)} • {tPort(`sectors.${project.sector}`)}
+              <Badge variant="accent">
+                {tPort(`types.${project.type}`)} • {project.sector}
               </Badge>
-              {project.isSample && (
-                <Badge variant="warning">{tPort('sampleBadge')}</Badge>
+              {project.live_url && (
+                <a
+                  href={project.live_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-badge border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary hover:opacity-85"
+                >
+                  <span>Live URL</span>
+                  <ExternalLink className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+                </a>
               )}
             </div>
 
-            <h1 className="type-h1 mt-5 max-w-3xl text-foreground">
-              {data.title}
-            </h1>
+            <h1 className="type-h1 mt-5 max-w-3xl text-foreground">{title}</h1>
 
-            <p className="mt-4 max-w-2xl text-muted">{data.summary}</p>
+            <p className="mt-4 max-w-2xl text-muted">{summary}</p>
 
             {/* Metadata Strip */}
             <div className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <p className="text-xs text-muted">{tWork('marketLabel')}</p>
-                <p className="mt-1 text-sm font-semibold text-foreground">
-                  {data.market}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted">{tWork('timelineLabel')}</p>
-                <p className="font-numeric mt-1 text-sm font-semibold text-foreground">
-                  {data.timeline}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted">{tWork('roleLabel')}</p>
-                <p className="mt-1 text-sm font-semibold text-foreground">
-                  {data.role}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted">{tWork('yearLabel')}</p>
-                <p className="font-numeric mt-1 text-sm font-semibold text-foreground">
-                  {project.year}
-                </p>
-              </div>
+              {market && (
+                <div>
+                  <p className="text-xs text-muted">{tWork('marketLabel')}</p>
+                  <p className="mt-1 text-sm font-semibold text-foreground">
+                    {market}
+                  </p>
+                </div>
+              )}
+              {timeline && (
+                <div>
+                  <p className="text-xs text-muted">{tWork('timelineLabel')}</p>
+                  <p className="font-numeric mt-1 text-sm font-semibold text-foreground">
+                    {timeline}
+                  </p>
+                </div>
+              )}
+              {role && (
+                <div>
+                  <p className="text-xs text-muted">{tWork('roleLabel')}</p>
+                  <p className="mt-1 text-sm font-semibold text-foreground">
+                    {role}
+                  </p>
+                </div>
+              )}
+              {project.year && (
+                <div>
+                  <p className="text-xs text-muted">{tWork('yearLabel')}</p>
+                  <p className="font-numeric mt-1 text-sm font-semibold text-foreground">
+                    {project.year}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </Container>
@@ -158,7 +209,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </h2>
             <div className="mt-6">
               <ProjectGallery
-                slides={data.gallery}
+                slides={slides}
                 prevLabel={tWork('prevSlide')}
                 nextLabel={tWork('nextSlide')}
               />
@@ -172,7 +223,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h2 className="font-heading text-xl font-semibold text-foreground">
                   {tWork('challengeTitle')}
                 </h2>
-                <p className="mt-3 text-sm text-muted">{data.challenge}</p>
+                <p className="mt-3 text-sm text-muted">{challenge}</p>
               </Card>
             </Reveal>
 
@@ -181,65 +232,47 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h2 className="font-heading text-xl font-semibold text-foreground">
                   {tWork('solutionTitle')}
                 </h2>
-                <p className="mt-3 text-sm text-muted">{data.solution}</p>
+                <p className="mt-3 text-sm text-muted">{solution}</p>
               </Card>
             </Reveal>
           </div>
 
-          {/* Results with numbers */}
-          <div>
-            <h2 className="type-h2 text-start text-foreground">
-              {tWork('resultsTitle')}
-            </h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-3">
-              {data.results.map((metric, index) => (
-                <Reveal key={metric.label} delay={index * 0.04}>
-                  <Card padding="lg" className="h-full text-start">
-                    <p className="font-numeric text-3xl font-semibold text-accent sm:text-4xl">
-                      {metric.value}
-                    </p>
-                    <p className="mt-2 text-sm text-muted">{metric.label}</p>
-                  </Card>
-                </Reveal>
-              ))}
+          {/* Results */}
+          {results && results.length > 0 && (
+            <div>
+              <h2 className="type-h2 text-start text-foreground">
+                {tWork('resultsTitle')}
+              </h2>
+              <div className="mt-6 grid gap-6 sm:grid-cols-3">
+                {results.map((metric, index) => (
+                  <Reveal key={`${metric.label}-${index}`} delay={index * 0.04}>
+                    <Card padding="lg" className="h-full text-start">
+                      <p className="font-numeric text-3xl font-semibold text-accent sm:text-4xl">
+                        {metric.value}
+                      </p>
+                      <p className="mt-2 text-sm text-muted">{metric.label}</p>
+                    </Card>
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Tech Stack & Client Quote */}
-          <div className="grid gap-6 lg:grid-cols-5">
-            <Card padding="lg" className="text-start lg:col-span-2">
+          {/* Tech Stack */}
+          {project.tech && project.tech.length > 0 && (
+            <Card padding="lg" className="text-start">
               <h2 className="font-heading text-lg font-semibold text-foreground">
                 {tWork('techStackTitle')}
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
+                {project.tech.map((tech) => (
                   <Badge key={tech} variant="primary" className="font-numeric">
                     {tech}
                   </Badge>
                 ))}
               </div>
             </Card>
-
-            <Card padding="lg" className="text-start lg:col-span-3">
-              <div className="flex items-center gap-2 text-primary">
-                <Quote className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                <h2 className="font-heading text-lg font-semibold text-foreground">
-                  {tWork('quoteTitle')}
-                </h2>
-              </div>
-              <blockquote className="mt-4 text-base text-foreground">
-                “{data.quote.text}”
-              </blockquote>
-              <div className="mt-5 border-t border-border pt-4">
-                <p className="font-heading text-sm font-semibold text-foreground">
-                  {data.quote.author}
-                </p>
-                <p className="text-xs text-muted">
-                  {data.quote.role} • {data.quote.location}
-                </p>
-              </div>
-            </Card>
-          </div>
+          )}
 
           {/* CTA to Calculator */}
           <div className="hero-surface rounded-card border border-border p-8 text-start shadow-card sm:p-12">

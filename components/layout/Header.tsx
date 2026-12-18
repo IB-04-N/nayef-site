@@ -20,7 +20,11 @@ const NAV_ITEMS = [
   { href: '/about', key: 'about' },
 ] as const;
 
-export default function Header() {
+export interface HeaderProps {
+  brandName?: string;
+}
+
+export default function Header({ brandName }: HeaderProps) {
   const tBrand = useTranslations('brand');
   const tNav = useTranslations('nav');
   const tHeader = useTranslations('header');
@@ -28,6 +32,8 @@ export default function Header() {
   const shouldReduceMotion = useReducedMotion();
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const mobileOpen = openPathname === pathname;
+
+  const resolvedBrandName = brandName || tBrand('name');
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -58,7 +64,7 @@ export default function Header() {
           >
             <BrandLogo />
             <span className="font-heading text-base font-bold text-foreground">
-              {tBrand('name')}
+              {resolvedBrandName}
             </span>
           </Link>
 

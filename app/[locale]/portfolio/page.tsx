@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { buildLocalizedMetadata } from '@/lib/seo';
+import { getPublishedProjects } from '@/lib/supabase-data';
 import { Badge, Container, Section } from '@/components/ui';
 import PortfolioFilterGrid from '@/components/portfolio/PortfolioFilterGrid';
 
@@ -12,17 +14,22 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'portfolioPage' });
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    path: '/portfolio',
     title: t('title'),
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function PortfolioPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations('portfolioPage');
+  const [t, projects] = await Promise.all([
+    getTranslations('portfolioPage'),
+    getPublishedProjects(),
+  ]);
 
   return (
     <>
@@ -38,7 +45,7 @@ export default async function PortfolioPage({ params }: PageProps) {
 
       <Section spacing="md">
         <Container>
-          <PortfolioFilterGrid />
+          <PortfolioFilterGrid projects={projects} />
         </Container>
       </Section>
     </>

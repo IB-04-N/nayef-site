@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/seo';
 import { SERVICES } from '@/content/services';
-import { PROJECTS } from '@/content/projects';
+import { getPublishedProjects } from '@/lib/supabase-data';
 import { getAllPosts } from '@/lib/blog';
 
 const STATIC_PATHS = [
@@ -16,12 +16,13 @@ const STATIC_PATHS = [
   '/terms',
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const now = new Date();
 
+  const projects = await getPublishedProjects();
   const servicePaths = SERVICES.map((s) => `/services/${s.slug}`);
-  const projectPaths = PROJECTS.map((p) => `/work/${p.slug}`);
+  const projectPaths = projects.map((p) => `/work/${p.slug}`);
   const blogPaths = getAllPosts().map((post) => `/blog/${post.slug}`);
 
   const allPaths = [
