@@ -8,19 +8,12 @@ import {
   LogOut,
   ExternalLink,
 } from 'lucide-react';
-import { getAuthenticatedAdmin } from '@/lib/supabase-server';
+import { createServerSupabaseClient, getAuthenticatedAdmin } from '@/lib/supabase-server';
 import { logoutAction } from './actions';
 import BrandLogo from '@/components/layout/BrandLogo';
 import '../globals.css';
 
-const ADMIN_NAV = [
-  { href: '/admin', label: 'الرئيسية (Dashboard)', icon: LayoutDashboard },
-  { href: '/admin/projects', label: 'المشاريع (Projects)', icon: FolderGit2 },
-  { href: '/admin/settings', label: 'بيانات التواصل والحسابات', icon: Sliders },
-  { href: '/admin/testimonials', label: 'التقييمات (Reviews)', icon: Star },
-  { href: '/admin/questions', label: 'الأسئلة (Questions)', icon: HelpCircle },
-  { href: '/admin/leads', label: 'طلبات العملاء (Leads)', icon: Inbox },
-];
+export const dynamic = 'force-dynamic';
 
 export default async function AdminLayout({
   children,
@@ -28,6 +21,51 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const admin = await getAuthenticatedAdmin();
+
+  let pendingReviewsCount = 0;
+  let pendingQuestionsCount = 0;
+  let newLeadsCount = 0;
+
+  if (admin) {
+    const supabase = await createServerSupabaseClient();
+    const [
+      { count: rCount },
+      { count: qCount },
+      { count: lCount },
+    ] = await Promise.all([
+      supabase.from('testimonials').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+      supabase.from('questions').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+      supabase.from('leads').select('*', { count: 'exact', head: true }).eq('status', 'new'),
+    ]);
+
+    pendingReviewsCount = rCount ?? 0;
+    pendingQuestionsCount = qCount ?? 0;
+    newLeadsCount = lCount ?? 0;
+  }
+
+  const ADMIN_NAV = [
+    { href: '/admin', label: 'الرئيسية (Dashboard)', icon: LayoutDashboard },
+    { href: '/admin/projects', label: 'المشاريع (Projects)', icon: FolderGit2 },
+    { href: '/admin/settings', label: 'بيانات التواصل والحسابات', icon: Sliders },
+    {
+      href: '/admin/testimonials',
+      label: 'التقييمات (Reviews)',
+      icon: Star,
+      badge: pendingReviewsCount > 0 ? pendingReviewsCount : undefined,
+    },
+    {
+      href: '/admin/questions',
+      label: 'الأسئلة (Questions)',
+      icon: HelpCircle,
+      badge: pendingQuestionsCount > 0 ? pendingQuestionsCount : undefined,
+    },
+    {
+      href: '/admin/leads',
+      label: 'طلبات العملاء (Leads)',
+      icon: Inbox,
+      badge: newLeadsCount > 0 ? newLeadsCount : undefined,
+    },
+  ];
 
   return (
     <html
@@ -62,10 +100,18 @@ export default async function AdminLayout({
                     <a
                       key={item.href}
                       href={item.href}
-                      className="motion-interactive flex items-center gap-3 rounded-control px-3.5 py-2.5 text-sm font-medium text-[#9AA4C0] hover:bg-[#0B1020] hover:text-white"
+                      className="motion-interactive flex items-center justify-between rounded-control px-3.5 py-2.5 text-sm font-medium text-[#9AA4C0] hover:bg-[#0B1020] hover:text-white"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-[#818CF8]" aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-4 w-4 shrink-0 text-[#818CF8]" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </div>
+
+                      {item.badge && (
+                        <span className="font-numeric inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-bold text-[#0B1020]">
+                          {item.badge}
+                        </span>
+                      )}
                     </a>
                   );
                 })}

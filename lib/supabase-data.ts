@@ -84,6 +84,7 @@ export interface TestimonialRecord {
 export interface QuestionRecord {
   id: string;
   asker_name: string;
+  asker_email: string | null;
   question: string;
   answer: string | null;
   status: 'pending' | 'answered' | 'hidden';
@@ -229,7 +230,7 @@ export async function getPublicQuestions(): Promise<QuestionRecord[]> {
     const { data, error } = await supabase
       .from('questions')
       .select(
-        'id, asker_name, question, answer, status, is_public, created_at, answered_at'
+        'id, asker_name, asker_email, question, answer, status, is_public, created_at, answered_at'
       )
       .eq('is_public', true)
       .eq('status', 'answered')
