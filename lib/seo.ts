@@ -179,7 +179,7 @@ export function buildLocalizedMetadata({
   };
 }
 
-export function buildOrganizationJsonLd(locale: string) {
+export function buildOrganizationJsonLd(locale: string, socialUrls: string[] = []) {
   const siteUrl = getSiteUrl();
   const isAr = locale !== 'en';
 
@@ -193,6 +193,7 @@ export function buildOrganizationJsonLd(locale: string) {
     url: `${siteUrl}/${isAr ? 'ar' : 'en'}`,
     logo: `${siteUrl}/icon.svg`,
     image: `${siteUrl}/${isAr ? 'ar' : 'en'}/opengraph-image`,
+    sameAs: socialUrls,
     description: isAr
       ? 'نايف: مصمم ومطور مواقع ويب ومتاجر إلكترونية وتطبيقات جوال وأنظمة برمجية مخصصة للشركات ورواد الأعمال في الخليج، السعودية، الإمارات، سوريا، الأردن، ولبنان.'
       : 'Nayef: Freelance web designer and full-stack software developer building fast websites, e-commerce stores, mobile apps, and custom systems across the Gulf, Syria, Jordan, and Lebanon.',
