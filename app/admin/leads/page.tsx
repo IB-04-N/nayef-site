@@ -1,20 +1,35 @@
 import { redirect } from 'next/navigation';
-import { Inbox } from 'lucide-react';
-import { getAuthenticatedAdmin } from '@/lib/supabase-server';
+import { createServerSupabaseClient, getAuthenticatedAdmin } from '@/lib/supabase-server';
+import LeadsClientManager from './LeadsClientManager';
+
+export const dynamic = 'force-dynamic';
+
+export interface LeadItem {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  country: string | null;
+  service: string;
+  budget_range: string | null;
+  timeline: string | null;
+  message: string | null;
+  estimate_json: any;
+  preferred_channel: 'whatsapp' | 'email' | 'call';
+  language: 'ar' | 'en';
+  status: 'new' | 'contacted' | 'qualified' | 'archived';
+  created_at: string;
+}
 
 export default async function AdminLeadsPage() {
   const admin = await getAuthenticatedAdmin();
   if (!admin) redirect('/admin/login');
 
-  return (
-    <div className="space-y-6 text-start">
-      <div className="flex items-center gap-3">
-        <Inbox className="h-6 w-6 text-[#818CF8]" />
-        <h1 className="font-heading text-2xl font-bold text-white">طلبات العملاء (Leads)</h1>
-      </div>
-      <div className="rounded-card border border-[#222B4D] bg-[#121933] p-6 text-sm text-[#9AA4C0]">
-        ستتمكن هنا من رؤية تفاصيل كل استفسار وتغيير حالته (جديد، تم التواصل، مؤرشف).
-      </div>
-    </div>
-  );
+  const supabase = await createServerSupabaseClient();
+  const { data: leads } = await supabase
+    .from('leads')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  return <LeadsClientManager initialLeads={(leads as LeadItem[]) || []} />;
 }
