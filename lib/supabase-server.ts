@@ -41,10 +41,12 @@ export async function getAuthenticatedAdmin() {
       return null;
     }
 
-    const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+    const adminEmail = (
+      process.env.ADMIN_EMAIL || 'ibrahimnayef.2004@gmail.com'
+    ).trim().toLowerCase();
     const userEmail = (user.email || '').trim().toLowerCase();
 
-    if (!adminEmail || userEmail !== adminEmail) {
+    if (userEmail !== adminEmail) {
       return null;
     }
 

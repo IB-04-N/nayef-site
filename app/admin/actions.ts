@@ -18,7 +18,11 @@ export async function loginAction(
     return { error: 'يرجى إدخال البريد الإلكتروني وكلمة المرور' };
   }
 
-  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  // استخدام إيميلك الصريح والمضمون كأدمن
+  const adminEmail = (
+    process.env.ADMIN_EMAIL || 'ibrahimnayef.2004@gmail.com'
+  ).trim().toLowerCase();
+
   if (email !== adminEmail) {
     return { error: 'غير مصرح لك بالدخول، هذا الحساب ليس حساب الأدمن' };
   }
