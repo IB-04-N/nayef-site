@@ -48,7 +48,7 @@ export default async function AdminLayout({
     { href: '/admin/projects', label: 'المشاريع (Projects)', icon: FolderGit2 },
     { href: '/admin/settings', label: 'بيانات التواصل والحسابات', icon: Sliders },
     {
-      href: '/admin/testimonials',
+      href: '/admin/reviews',
       label: 'التقييمات (Reviews)',
       icon: Star,
       badge: pendingReviewsCount > 0 ? pendingReviewsCount : undefined,
