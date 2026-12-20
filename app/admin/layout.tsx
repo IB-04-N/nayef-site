@@ -1,0 +1,115 @@
+import {
+  LayoutDashboard,
+  FolderGit2,
+  Sliders,
+  Star,
+  HelpCircle,
+  Inbox,
+  LogOut,
+  ExternalLink,
+} from 'lucide-react';
+import { getAuthenticatedAdmin } from '@/lib/supabase-server';
+import { logoutAction } from './actions';
+import BrandLogo from '@/components/layout/BrandLogo';
+import '../globals.css';
+
+const ADMIN_NAV = [
+  { href: '/admin', label: 'الرئيسية (Dashboard)', icon: LayoutDashboard },
+  { href: '/admin/projects', label: 'المشاريع (Projects)', icon: FolderGit2 },
+  { href: '/admin/settings', label: 'بيانات التواصل والحسابات', icon: Sliders },
+  { href: '/admin/testimonials', label: 'التقييمات (Reviews)', icon: Star },
+  { href: '/admin/questions', label: 'الأسئلة (Questions)', icon: HelpCircle },
+  { href: '/admin/leads', label: 'طلبات العملاء (Leads)', icon: Inbox },
+];
+
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const admin = await getAuthenticatedAdmin();
+
+  return (
+    <html
+      lang="ar"
+      dir="rtl"
+      data-theme="dark"
+      className="dark"
+      style={{ backgroundColor: '#0B1020' }}
+    >
+      <body
+        className="min-h-screen bg-[#0B1020] text-[#EEF1FA] antialiased"
+        style={{ backgroundColor: '#0B1020' }}
+      >
+        {!admin ? (
+          children
+        ) : (
+          <div className="flex min-h-screen bg-[#0B1020]">
+            {/* Sidebar */}
+            <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-e border-[#222B4D] bg-[#121933] p-4 lg:flex">
+              <div className="flex items-center gap-3 border-b border-[#222B4D] pb-4">
+                <BrandLogo className="h-9 w-9 border-[#222B4D] bg-[#0B1020]" />
+                <div>
+                  <p className="font-heading text-sm font-bold text-white">لوحة تحكم نايف</p>
+                  <p className="font-numeric text-xs text-[#2DD4BF]">Admin Portal</p>
+                </div>
+              </div>
+
+              <nav className="mt-5 flex-1 space-y-1">
+                {ADMIN_NAV.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="motion-interactive flex items-center gap-3 rounded-control px-3.5 py-2.5 text-sm font-medium text-[#9AA4C0] hover:bg-[#0B1020] hover:text-white"
+                    >
+                      <Icon className="h-4 w-4 shrink-0 text-[#818CF8]" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <div className="border-t border-[#222B4D] pt-4">
+                <a
+                  href="/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-control px-3 py-2 text-xs text-[#9AA4C0] hover:bg-[#0B1020] hover:text-white"
+                >
+                  <span>عرض الموقع الحي</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </aside>
+
+            {/* Main Content Area */}
+            <div className="flex flex-1 flex-col bg-[#0B1020]">
+              <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#222B4D] bg-[#121933]/90 px-4 backdrop-blur-md sm:px-6">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span className="font-numeric text-xs text-[#9AA4C0]">
+                    {admin.email}
+                  </span>
+                </div>
+
+                <form action={logoutAction}>
+                  <button
+                    type="submit"
+                    className="motion-interactive inline-flex cursor-pointer items-center gap-2 rounded-control border border-[#222B4D] bg-[#0B1020] px-3 py-1.5 text-xs font-semibold text-rose-300 hover:border-rose-500/50 hover:bg-rose-500/10 focus-visible:outline-2 focus-visible:outline-rose-400"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>تسجيل الخروج</span>
+                  </button>
+                </form>
+              </header>
+
+              <main className="flex-1 bg-[#0B1020] p-4 sm:p-6 lg:p-8">{children}</main>
+            </div>
+          </div>
+        )}
+      </body>
+    </html>
+  );
+}
