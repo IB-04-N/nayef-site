@@ -79,7 +79,7 @@ export default async function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact & Social (from Supabase) */}
+          {/* Column 3: Contact & Social */}
           <div className="text-start">
             <h2 className="font-heading text-sm font-semibold text-foreground">
               {tFooter('contactTitle')}
@@ -138,7 +138,7 @@ export default async function Footer() {
               )}
             </ul>
 
-            {/* Dynamic Social Links from Supabase */}
+            {/* Social Icons */}
             {socialLinks.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 {socialLinks.map((item) => (
@@ -159,7 +159,7 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Bottom Bar: Copyright + Privacy + Terms (نظيف ورسمي بدون نظام التصميم) */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted">
           <p>
             © <span className="font-numeric">{currentYear}</span> {brandName}.{' '}
@@ -178,12 +178,6 @@ export default async function Footer() {
               className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {tNav('terms')}
-            </Link>
-            <Link
-              href="/design-system"
-              className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {tNav('designSystem')}
             </Link>
           </div>
         </div>
