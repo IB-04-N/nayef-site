@@ -101,17 +101,6 @@ export async function generateMetadata({
   };
 }
 
-const themeInitScript = `
-  (function () {
-    try {
-      var saved = localStorage.getItem('site-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    } catch (e) {}
-  })();
-`;
-
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
 
@@ -136,37 +125,32 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   ].join(' ');
 
   return (
-    <html
+    <div
       lang={locale}
       dir={dir}
-      suppressHydrationWarning
-      className={fontVariables}
+      className={`min-h-screen bg-background text-foreground antialiased ${fontVariables}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <JsonLd data={buildOrganizationJsonLd(locale)} />
-      </head>
-      <body className="min-h-screen bg-background text-foreground antialiased">
-        <NextIntlClientProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-fg focus:shadow-card"
-          >
-            {tAccess('skipToContent')}
-          </a>
+      <JsonLd data={buildOrganizationJsonLd(locale)} />
 
-          <div className="flex min-h-screen flex-col">
-            <Header brandName={brandName} />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
+      <NextIntlClientProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-fg focus:shadow-card"
+        >
+          {tAccess('skipToContent')}
+        </a>
 
-          <WhatsAppFloat whatsappNumber={settings.whatsapp} />
-          <AnalyticsScript />
-        </NextIntlClientProvider>
-      </body>
-    </html>
+        <div className="flex min-h-screen flex-col">
+          <Header brandName={brandName} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
+
+        <WhatsAppFloat whatsappNumber={settings.whatsapp} />
+        <AnalyticsScript />
+      </NextIntlClientProvider>
+    </div>
   );
 }

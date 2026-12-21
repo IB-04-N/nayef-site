@@ -12,5 +12,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <html lang="ar" dir="rtl" className="dark" data-theme="dark">
+      <body className="min-h-screen bg-[#0B1020] text-[#EEF1FA] antialiased">
+        {children}
+      </body>
+    </html>
+  );
 }
