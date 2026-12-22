@@ -16,7 +16,6 @@ import {
   MessageCircle,
   PhoneCall,
   Send,
-  ShieldCheck,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
@@ -394,6 +393,7 @@ export default function SmartContactForm() {
         />
       )}
 
+      {/* Attached Estimate Notice */}
       {attachedRange && (
         <div className="flex items-center gap-2.5 rounded-control border border-accent/35 bg-accent/10 p-3.5 text-start text-sm text-accent">
           <Calculator
@@ -612,7 +612,7 @@ export default function SmartContactForm() {
                 </div>
               )}
 
-              {/* STEP 3: Contact Info, Preferred Channel & Turnstile */}
+              {/* STEP 3: Contact Info & Preferred Channel */}
               {step === 3 && (
                 <div className="space-y-6">
                   <div>
@@ -693,31 +693,17 @@ export default function SmartContactForm() {
                     </div>
                   </div>
 
-                  {/* Cloudflare Turnstile Widget */}
-                  <div className="rounded-control border border-border bg-background p-4">
-                    {turnstileSiteKey ? (
-                      <div>
-                        <div ref={turnstileContainerRef} />
-                        {errors.turnstileToken?.message && (
-                          <p
-                            role="alert"
-                            className="mt-2 text-xs text-warning"
-                          >
-                            {errors.turnstileToken.message}
-                          </p>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="flex items-start gap-2.5 text-xs text-muted">
-                        <ShieldCheck
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span>{t('fields.turnstileDevNote')}</span>
-                      </div>
-                    )}
-                  </div>
+                  {/* Cloudflare Turnstile Widget (يظهر فقط إذا وُجد المفتاح بدون أي نصوص برمجية مزعجة) */}
+                  {turnstileSiteKey && (
+                    <div className="rounded-control border border-border bg-background p-4">
+                      <div ref={turnstileContainerRef} />
+                      {errors.turnstileToken?.message && (
+                        <p role="alert" className="mt-2 text-xs text-warning">
+                          {errors.turnstileToken.message}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </motion.div>
